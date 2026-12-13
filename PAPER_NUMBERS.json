@@ -1,0 +1,673 @@
+{
+  "schema_version": "P71-NUMBERS-1.0",
+  "project": "P71",
+  "version": "P71-v1.1-FINAL",
+  "generated_by": "tools/make_registers.py (reads frozen runs/ only)",
+  "rules": [
+    "value_exact is authoritative; value_dec is a rendering of it",
+    "denominator is stated for every fraction/percentage; never compare across denominators",
+    "if a number is not here, read the source_file/source_field directly"
+  ],
+  "numbers": [
+    {
+      "key": "t_s2.OPT_in_risk.N2",
+      "value_exact": "41/576",
+      "value_dec": "0.071180555556",
+      "unit": "risk (area fraction)",
+      "denominator": "per-pair minimax absolute risk",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=2.OPT_in_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_out_risk.N2",
+      "value_exact": "3649/10944",
+      "value_dec": "0.333424707602",
+      "unit": "risk (area fraction)",
+      "denominator": "outer-set certified optimum",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=2.OPT_out_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.gap_risk.N2",
+      "value_exact": "1435/5472",
+      "value_dec": "0.262244152047",
+      "unit": "risk (area fraction)",
+      "denominator": "OPT_out - OPT_in",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=2.gap_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_in_risk.N4",
+      "value_exact": "533/2880",
+      "value_dec": "0.185069444444",
+      "unit": "risk (area fraction)",
+      "denominator": "per-pair minimax absolute risk",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=4.OPT_in_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_out_risk.N4",
+      "value_exact": "7831/34560",
+      "value_dec": "0.226591435185",
+      "unit": "risk (area fraction)",
+      "denominator": "outer-set certified optimum",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=4.OPT_out_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.gap_risk.N4",
+      "value_exact": "287/6912",
+      "value_dec": "0.041521990741",
+      "unit": "risk (area fraction)",
+      "denominator": "OPT_out - OPT_in",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=4.gap_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_in_risk.N8",
+      "value_exact": "533/2880",
+      "value_dec": "0.185069444444",
+      "unit": "risk (area fraction)",
+      "denominator": "per-pair minimax absolute risk",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=8.OPT_in_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_out_risk.N8",
+      "value_exact": "103771/552960",
+      "value_dec": "0.187664568866",
+      "unit": "risk (area fraction)",
+      "denominator": "outer-set certified optimum",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=8.OPT_out_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.gap_risk.N8",
+      "value_exact": "287/110592",
+      "value_dec": "0.002595124421",
+      "unit": "risk (area fraction)",
+      "denominator": "OPT_out - OPT_in",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=8.gap_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_in_risk.N16",
+      "value_exact": "533/2880",
+      "value_dec": "0.185069444444",
+      "unit": "risk (area fraction)",
+      "denominator": "per-pair minimax absolute risk",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=16.OPT_in_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.OPT_out_risk.N16",
+      "value_exact": "26199451/141557760",
+      "value_dec": "0.185079581649",
+      "unit": "risk (area fraction)",
+      "denominator": "outer-set certified optimum",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=16.OPT_out_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.gap_risk.N16",
+      "value_exact": "287/28311552",
+      "value_dec": "0.000010137205",
+      "unit": "risk (area fraction)",
+      "denominator": "OPT_out - OPT_in",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=16.gap_risk",
+      "note": ""
+    },
+    {
+      "key": "t_s2.gap_over_alpha1_pow_Nh.N4plus",
+      "value_exact": "287/432",
+      "value_dec": "0.664351851852",
+      "unit": "dimensionless",
+      "denominator": "gap * alpha_1^{-N_h}",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h in {4,8,16}.gap_over_alpha1_pow_Nh_dec",
+      "note": "exact constant only for N_h>=4; N_h=2 gives 1435/1368"
+    },
+    {
+      "key": "t_s2.gap_over_alpha1_pow_Nh.N2",
+      "value_exact": "1435/1368",
+      "value_dec": "1.048976608187",
+      "unit": "dimensionless",
+      "denominator": "gap * alpha_1^{-N_h}",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h=2.gap_over_alpha1_pow_Nh_dec",
+      "note": "NOT equal to 287/432"
+    },
+    {
+      "key": "a_s3b.p_star.delta_1_500",
+      "value_exact": "144/5125",
+      "value_dec": "0.028097560976",
+      "unit": "probe amplitude",
+      "denominator": "p* = 2 delta / (kappa du*)",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/500.p_star",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.B_min_lb.delta_1_500",
+      "value_exact": "20736/26265625",
+      "value_dec": "0.000789472933",
+      "unit": "probe energy (p^2)",
+      "denominator": "inf over safe probes",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/500.B_min_lb",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.p_star.delta_1_200",
+      "value_exact": "72/1025",
+      "value_dec": "0.070243902439",
+      "unit": "probe amplitude",
+      "denominator": "p* = 2 delta / (kappa du*)",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/200.p_star",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.B_min_lb.delta_1_200",
+      "value_exact": "5184/1050625",
+      "value_dec": "0.004934205830",
+      "unit": "probe energy (p^2)",
+      "denominator": "inf over safe probes",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/200.B_min_lb",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.p_star.delta_1_100",
+      "value_exact": "144/1025",
+      "value_dec": "0.140487804878",
+      "unit": "probe amplitude",
+      "denominator": "p* = 2 delta / (kappa du*)",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/100.p_star",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.B_min_lb.delta_1_100",
+      "value_exact": "20736/1050625",
+      "value_dec": "0.019736823319",
+      "unit": "probe energy (p^2)",
+      "denominator": "inf over safe probes",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/100.B_min_lb",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.p_star.delta_1_50",
+      "value_exact": "288/1025",
+      "value_dec": "0.280975609756",
+      "unit": "probe amplitude",
+      "denominator": "p* = 2 delta / (kappa du*)",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/50.p_star",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.B_min_lb.delta_1_50",
+      "value_exact": "82944/1050625",
+      "value_dec": "0.078947293278",
+      "unit": "probe energy (p^2)",
+      "denominator": "inf over safe probes",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "delta=1/50.B_min_lb",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.grid.cells",
+      "value_exact": "40",
+      "value_dec": "40",
+      "unit": "count",
+      "denominator": "total grid cells",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid (len)",
+      "note": "32 breakable + 8 infeasible"
+    },
+    {
+      "key": "a_s3b.grid.breakable",
+      "value_exact": "32",
+      "value_dec": "32",
+      "unit": "count",
+      "denominator": "delta x p_max grid",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[].status",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.grid.infeasible",
+      "value_exact": "8",
+      "value_dec": "8",
+      "unit": "count",
+      "denominator": "delta x p_max grid",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[].status",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.first_breakable_pmax.delta_1_500",
+      "value_exact": "1/20",
+      "value_dec": "0.050000000000",
+      "unit": "probe amplitude",
+      "denominator": "minimum p_max in the probe family",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[delta=1/500].p_max",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.first_breakable_pmax.delta_1_200",
+      "value_exact": "1/10",
+      "value_dec": "0.100000000000",
+      "unit": "probe amplitude",
+      "denominator": "minimum p_max in the probe family",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[delta=1/200].p_max",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.first_breakable_pmax.delta_1_100",
+      "value_exact": "3/20",
+      "value_dec": "0.150000000000",
+      "unit": "probe amplitude",
+      "denominator": "minimum p_max in the probe family",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[delta=1/100].p_max",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.first_breakable_pmax.delta_1_50",
+      "value_exact": "3/10",
+      "value_dec": "0.300000000000",
+      "unit": "probe amplitude",
+      "denominator": "minimum p_max in the probe family",
+      "source_file": "runs/03_t_s3b_phase_map/phase_map.json",
+      "source_field": "grid[delta=1/50].p_max",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.gain.node0",
+      "value_exact": "0",
+      "value_dec": "0.000000000000",
+      "unit": "observation distance",
+      "denominator": "single-node gain at p_unit=1",
+      "source_file": "runs/03_t_s3b_phase_map/coordinate_gain.csv",
+      "source_field": "node=0.D",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.gain.node1",
+      "value_exact": "1/12",
+      "value_dec": "0.083333333333",
+      "unit": "observation distance",
+      "denominator": "single-node gain at p_unit=1",
+      "source_file": "runs/03_t_s3b_phase_map/coordinate_gain.csv",
+      "source_field": "node=1.D",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.gain.node2",
+      "value_exact": "1/8",
+      "value_dec": "0.125000000000",
+      "unit": "observation distance",
+      "denominator": "single-node gain at p_unit=1",
+      "source_file": "runs/03_t_s3b_phase_map/coordinate_gain.csv",
+      "source_field": "node=2.D",
+      "note": ""
+    },
+    {
+      "key": "a_s3b.gain.node3",
+      "value_exact": "41/288",
+      "value_dec": "0.142361111111",
+      "unit": "observation distance",
+      "denominator": "single-node gain at p_unit=1",
+      "source_file": "runs/03_t_s3b_phase_map/coordinate_gain.csv",
+      "source_field": "node=3.D",
+      "note": "argmax"
+    },
+    {
+      "key": "a_s3b.diameter.533_1440",
+      "value_exact": "533/1440",
+      "value_dec": "0.370138888889",
+      "unit": "net unloading (input)",
+      "denominator": "max diameter of the unconstrained feasible set (q)",
+      "source_file": "runs/02_t_s2_multimode/gap_curve.csv",
+      "source_field": "N_h in {4,8,16}.OPT_in_q",
+      "note": "NOT a decision gap du*; du* = 41/288; the risk is half of it (533/2880)"
+    },
+    {
+      "key": "a_s3b.diameter_budget_shrink",
+      "value_exact": "6.76",
+      "value_dec": "6.760000",
+      "unit": "ratio",
+      "denominator": "B_min_if_diameter_used / B_min_lb",
+      "source_file": "runs/03_t_s3b_phase_map/phase_boundary.csv",
+      "source_field": "ratio_diameter_bound",
+      "note": ""
+    },
+    {
+      "key": "a_s4a.eps_star_pct.p3_1_5",
+      "value_exact": "0.00264738720558%",
+      "value_dec": "0.00264738720558",
+      "unit": "percent",
+      "denominator": "critical calibration error at this p3",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "breakeven[1/5].eps_star_pct_lo",
+      "note": "closed_form_pct stores a FRACTION (x100 smaller); bracket width 2.57e-34"
+    },
+    {
+      "key": "a_s4a.eps_star_pct.p3_1_3",
+      "value_exact": "0.00857736908754%",
+      "value_dec": "0.00857736908754",
+      "unit": "percent",
+      "denominator": "critical calibration error at this p3",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "breakeven[1/3].eps_star_pct_lo",
+      "note": "closed_form_pct stores a FRACTION (x100 smaller); bracket width 2.57e-34"
+    },
+    {
+      "key": "a_s4a.eps_star_pct.p3_1_2",
+      "value_exact": "0.01598727516872%",
+      "value_dec": "0.01598727516872",
+      "unit": "percent",
+      "denominator": "critical calibration error at this p3",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "breakeven[1/2].eps_star_pct_lo",
+      "note": "closed_form_pct stores a FRACTION (x100 smaller); bracket width 2.57e-34"
+    },
+    {
+      "key": "a_s4a.timing.p50_ms",
+      "value_exact": "2.7420000042184256",
+      "value_dec": "2.742000",
+      "unit": "ms",
+      "denominator": "per B&B solve",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "timing.p50_ms",
+      "note": ""
+    },
+    {
+      "key": "a_s4a.timing.p99_ms",
+      "value_exact": "5.939899994700681",
+      "value_dec": "5.939900",
+      "unit": "ms",
+      "denominator": "per B&B solve",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "timing.p99_ms",
+      "note": ""
+    },
+    {
+      "key": "a_s4a.timing.n_solves",
+      "value_exact": "47",
+      "value_dec": "47",
+      "unit": "count",
+      "denominator": "timed solves",
+      "source_file": "runs/04_a_s4a_param_robust/param_robust.json",
+      "source_field": "timing.n_solves",
+      "note": ""
+    },
+    {
+      "key": "a_s4a.bnb.max_nodes",
+      "value_exact": "1",
+      "value_dec": "1",
+      "unit": "count",
+      "denominator": "all scanned cells",
+      "source_file": "runs/04_a_s4a_param_robust/bnb_nodes.csv",
+      "source_field": "max(depth)+1",
+      "note": "every scanned cell is solved at the root (1 node); gap 0"
+    },
+    {
+      "key": "a_s4b.E_abs_frozen",
+      "value_exact": "9349051732719955932181212462957328554665947134165685681240028324499117632409181831/1988499717473313000194808272142148552765261670408284520299090560000000000000000000",
+      "value_dec": "4.701560503413",
+      "unit": "observation units (area fraction)",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "mismatch.E_abs_frozen",
+      "note": "frozen nominal card vs true material (test)"
+    },
+    {
+      "key": "a_s4b.E_abs_refit",
+      "value_exact": "403849270331692259812892957949048016861049550957943383995162297743979963429950228492955515128245721462239778259/725987878749866516258114691297981265097018823554883645102381706237792968750000000000000000000000000000000000000",
+      "value_dec": "0.556275500119",
+      "unit": "observation units (area fraction)",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "mismatch.E_abs_refit",
+      "note": "single-refit protocol, test; NOT an irreducible lower bound"
+    },
+    {
+      "key": "a_s4b.E_abs_frozen_train",
+      "value_exact": "4657535061585072685209122468565064944755556982523722909755852207793911611283161147/994249858736656500097404136071074276382630835204142260149545280000000000000000000",
+      "value_dec": "4.684471434075",
+      "unit": "observation units (area fraction)",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "mismatch.E_abs_frozen_train",
+      "note": "frozen card, train"
+    },
+    {
+      "key": "a_s4b.E_abs_refit_train",
+      "value_exact": "145107001063821794117506058914063563464743606731871685874100551152499949671078786458167478957562314184064148117/241995959583288838752704897099327088365672941184961215034127235412597656250000000000000000000000000000000000000",
+      "value_dec": "0.599625718188",
+      "unit": "observation units (area fraction)",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "mismatch.E_abs_refit_train",
+      "note": "refit, train"
+    },
+    {
+      "key": "a_s4b.E_diff_coll",
+      "value_exact": "120322324278638729525308374815916241165342953353/26114450116204277562900296546275223146911397200",
+      "value_dec": "4.607499822636",
+      "unit": "observation units (area fraction)",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "mismatch.E_diff_coll",
+      "note": "collision-manifold differential mismatch"
+    },
+    {
+      "key": "a_s4b.false_safe.p_star",
+      "value_exact": "11/11",
+      "value_dec": "100.000%",
+      "unit": "percent",
+      "denominator": "n=26 admissible pairs",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "false_safe[p3=144/1025, 2delta]",
+      "note": "11/11 = 100% false-safe at p*"
+    },
+    {
+      "key": "a_s4b.coverage.theorem6",
+      "value_exact": "0/26",
+      "value_dec": "0.000%",
+      "unit": "percent",
+      "denominator": "n=26",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "false_safe[p3=144/1025, 2delta+2E_abs]",
+      "note": "vacuum: 0/26"
+    },
+    {
+      "key": "a_s4b.B3_linear_only",
+      "value_exact": "2.061659",
+      "value_dec": "2.061659",
+      "unit": "observation units",
+      "denominator": "2 delta = 1/50",
+      "source_file": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "source_field": "checks[B3].evidence",
+      "note": "identical to the contact case at reported precision; needs p3>=29.10"
+    },
+    {
+      "key": "a_s5.n_trials",
+      "value_exact": "1360",
+      "value_dec": "1360",
+      "unit": "count",
+      "denominator": "9 batches",
+      "source_file": "runs/06_a_s5_public_slip_audit/dataset_manifest.json",
+      "source_field": "counts.n_trials",
+      "note": ""
+    },
+    {
+      "key": "a_s5.n_frames_recorded",
+      "value_exact": "156736",
+      "value_dec": "156736",
+      "unit": "frames",
+      "denominator": "all recorded frames",
+      "source_file": "runs/06_a_s5_public_slip_audit/dataset_manifest.json",
+      "source_field": "counts.n_frames_recorded",
+      "note": ""
+    },
+    {
+      "key": "a_s5.audit1.n_blind.p90",
+      "value_exact": "0",
+      "value_dec": "0.000%",
+      "unit": "count / percent",
+      "denominator": "n_admissible = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit1_summary.json",
+      "source_field": "rows[rho=0.6, tol=0.01, mode=p90]",
+      "note": "rho=0.6 is the primary window; 0.4/0.8 are sensitivity"
+    },
+    {
+      "key": "a_s5.audit1.n_blind.p99",
+      "value_exact": "72",
+      "value_dec": "23.301%",
+      "unit": "count / percent",
+      "denominator": "n_admissible = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit1_summary.json",
+      "source_field": "rows[rho=0.6, tol=0.01, mode=p99]",
+      "note": "rho=0.6 is the primary window; 0.4/0.8 are sensitivity"
+    },
+    {
+      "key": "a_s5.audit1.n_blind.max",
+      "value_exact": "226",
+      "value_dec": "73.139%",
+      "unit": "count / percent",
+      "denominator": "n_admissible = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit1_summary.json",
+      "source_field": "rows[rho=0.6, tol=0.01, mode=max]",
+      "note": "rho=0.6 is the primary window; 0.4/0.8 are sensitivity"
+    },
+    {
+      "key": "a_s5.audit2.with_failing_over_certified",
+      "value_exact": "353/463",
+      "value_dec": "76.242%",
+      "unit": "percent",
+      "denominator": "certified-identical pairs = 463 (includes fail-fail)",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+      "source_field": "band_comparison[0]",
+      "note": "76.24% = 353/463; NOT 237/309 and NOT a classifier false-safe rate"
+    },
+    {
+      "key": "a_s5.audit2.coverage_2delta",
+      "value_exact": "237/309",
+      "value_dec": "76.699%",
+      "unit": "percent",
+      "denominator": "admissible safe-vs-fail pairs = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+      "source_field": "band_comparison[0].coverage",
+      "note": ""
+    },
+    {
+      "key": "a_s5.audit2.band_theorem6",
+      "value_exact": "0.02621946",
+      "value_dec": "0.02621946",
+      "unit": "observation units",
+      "denominator": "2 delta = 0.00158854",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+      "source_field": "band_comparison[1].band",
+      "note": ""
+    },
+    {
+      "key": "a_s5.audit2.coverage_theorem6",
+      "value_exact": "0/309",
+      "value_dec": "0.000%",
+      "unit": "percent",
+      "denominator": "admissible safe-vs-fail pairs = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+      "source_field": "band_comparison[1].coverage",
+      "note": "vacuum: 0/309"
+    },
+    {
+      "key": "a_s5.audit3.precursor_median",
+      "value_exact": "0.00283854",
+      "value_dec": "0.00283854",
+      "unit": "observation units",
+      "denominator": "n_pairs = 309",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "source_field": "empirical_precursor.median_dy",
+      "note": "DESIGN PREDICTION input, not a measurement of probing"
+    },
+    {
+      "key": "a_s5.audit3.no_model_threshold",
+      "value_exact": "0.00317708",
+      "value_dec": "0.00317708",
+      "unit": "observation units",
+      "denominator": "4 * delta_hat",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "source_field": "required_modulation_observation_change.no_model_2p_star",
+      "note": ""
+    },
+    {
+      "key": "a_s5.audit3.ratio_vs_precursor",
+      "value_exact": "1.119266",
+      "value_dec": "1.119266",
+      "unit": "ratio",
+      "denominator": "no_model_threshold / precursor_median",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "source_field": "required_modulation_observation_change.required_p3_relative_to_precursor",
+      "note": ""
+    },
+    {
+      "key": "a_s5.audit3.theorem6_ratio_vs_precursor",
+      "value_exact": "9.236953",
+      "value_dec": "9.237",
+      "unit": "ratio",
+      "denominator": "theorem6 band / precursor_median",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "source_field": "theorem6_comparison.band / empirical_precursor.median_dy",
+      "note": "9.237x on the same denominator; NOT the 8.253x figure"
+    },
+    {
+      "key": "a_s5.audit3.theorem6_ratio_vs_no_model",
+      "value_exact": "8.253",
+      "value_dec": "8.253",
+      "unit": "ratio",
+      "denominator": "theorem6 band / no_model_threshold",
+      "source_file": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "source_field": "theorem6_comparison.extra_factor_vs_no_model",
+      "note": ""
+    },
+    {
+      "key": "a_s5.schemeB.still_blind",
+      "value_exact": "13/13",
+      "value_dec": "100.000%",
+      "unit": "count",
+      "denominator": "n_pairs_checked = 13",
+      "source_file": "runs/06_a_s5_public_slip_audit/readout_b_control.json",
+      "source_field": "n_still_blind_under_B",
+      "note": "small single-shard control only; delta ratio 0.149-0.983"
+    },
+    {
+      "key": "a_s5.assertions.total",
+      "value_exact": "131",
+      "value_dec": "131",
+      "unit": "count",
+      "denominator": "21+16+18+21+26+29",
+      "source_file": "HANDOFF.md",
+      "source_field": "§1 (assertion breakdown)",
+      "note": "covers the four exact stages only; A-S5 is statistical evidence, not counted"
+    }
+  ]
+}

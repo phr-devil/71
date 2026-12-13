@@ -1,0 +1,5 @@
+p3,delta,D0,needed_C,needed_C_dec,eps_star_lo_pct,eps_star_hi_pct,bracket_width,eps_star_closed_pct,scanned_eps_pct,conservatism_ratio,note
+1/5,1/100,41/1440,61/7200,0.008472222,0.00264739,0.00264739,2.568e-34,0.00264739,0.1000,37.773,Tier0 holds only below eps_star
+1/3,1/100,41/864,593/21600,0.027453704,0.00857737,0.00857737,2.568e-34,0.00857737,0.1000,11.659,Tier0 holds only below eps_star
+1/2,1/100,41/576,737/14400,0.051180556,0.01598728,0.01598728,2.568e-34,0.01598728,0.1000,6.255,Tier0 holds only below eps_star
+1/10,1/100,41/2880,-83/14400,-0.005763889,,,,,0.1000,,Tier0 fails even at eps=0

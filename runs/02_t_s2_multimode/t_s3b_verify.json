@@ -1,0 +1,159 @@
+{
+  "verifier": "verify/t_s3b_verify.py",
+  "params": {
+    "kappa": "1",
+    "delta": "1/100",
+    "two_delta": "1/50",
+    "p": [
+      "0",
+      "0",
+      "0",
+      "1/5"
+    ],
+    "mu": "1/2",
+    "F_t": "9/2",
+    "m_safe": "1/2",
+    "m_fail": "247/576",
+    "p_max": "1/10"
+  },
+  "observed": {
+    "y_A3_p": "12",
+    "y_B3_p": "17239/1440",
+    "active_gap": "41/1440",
+    "margin": "61/7200",
+    "norm_p2": "1/25",
+    "B_min_lb": "20736/1050625",
+    "reach_at_pmax": "41/2880"
+  },
+  "checks": [
+    {
+      "id": "S1",
+      "desc": "passive observational gap at n=3 == 0 (T-S2 collision, p=0)",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "S1b",
+      "desc": "passive gap == 0 on the whole window",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "S2",
+      "desc": "y_{A,3}(p) == 12",
+      "actual": "12",
+      "expected": "12",
+      "status": "PASS"
+    },
+    {
+      "id": "S3",
+      "desc": "y_{B,3}(p) == 17239/1440",
+      "actual": "17239/1440",
+      "expected": "17239/1440",
+      "status": "PASS"
+    },
+    {
+      "id": "S4",
+      "desc": "active observational gap y_{A,3}(p) - y_{B,3}(p) == 41/1440",
+      "actual": "41/1440",
+      "expected": "41/1440",
+      "status": "PASS"
+    },
+    {
+      "id": "S5",
+      "desc": "break margin (41/1440 - 1/50) == 61/7200",
+      "actual": "61/7200",
+      "expected": "61/7200",
+      "status": "PASS"
+    },
+    {
+      "id": "S6",
+      "desc": "break margin > 0 (gap exceeds the quantisation band 2*delta=1/50)",
+      "actual": "61/7200",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "S7",
+      "desc": "gap == kappa * p_3 * |delta u_3| == 41/1440",
+      "actual": "41/1440",
+      "expected": "41/1440",
+      "status": "PASS"
+    },
+    {
+      "id": "S8",
+      "desc": "|delta u_3| == 41/288",
+      "actual": "41/288",
+      "expected": "41/288",
+      "status": "PASS"
+    },
+    {
+      "id": "S9",
+      "desc": "B_min_lb == (2*delta)^2/(kappa^2*|delta u_3|^2) == 20736/1050625",
+      "actual": "20736/1050625",
+      "expected": "20736/1050625",
+      "status": "PASS"
+    },
+    {
+      "id": "S10",
+      "desc": "||p||_2^2 == 1/25",
+      "actual": "1/25",
+      "expected": "1/25",
+      "status": "PASS"
+    },
+    {
+      "id": "S11",
+      "desc": "||p||_2^2 > B_min_lb (resource budget suffices)",
+      "actual": "1/25 > 20736/1050625",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "S12",
+      "desc": "tight: ||p||_2^2 / B_min_lb == (1/25)/(20736/1050625) > 1 but < 3",
+      "actual": "ratio=42025/20736",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "S13",
+      "desc": "kappa * p_max * |delta u_3| == 41/2880",
+      "actual": "41/2880",
+      "expected": "41/2880",
+      "status": "PASS"
+    },
+    {
+      "id": "S14",
+      "desc": "kappa p_max |delta u_3| < 2*delta => no p exists at p_max (phase transition)",
+      "actual": "41/2880 < 1/50",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "S15",
+      "desc": "p_max^2 < B_min_lb: the box constraint alone already violates the budget",
+      "actual": "1/100 < 20736/1050625",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "S16",
+      "desc": "m_fail == m_safe - R (fail region sits exactly R below the safe margin)",
+      "actual": "247/576",
+      "expected": "247/576",
+      "status": "PASS"
+    },
+    {
+      "id": "S17",
+      "desc": "p_3 threshold p* == 2*delta/(kappa*|delta u_3|) lies in (0,1/5)",
+      "actual": "p*=144/1025",
+      "expected": "True",
+      "status": "PASS"
+    }
+  ],
+  "n_checks": 18,
+  "n_failed": 0,
+  "all_passed": true
+}

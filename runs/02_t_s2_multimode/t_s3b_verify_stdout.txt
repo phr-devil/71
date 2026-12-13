@@ -1,0 +1,27 @@
+========================================================================================================
+ID   STATUS  ASSERTION                                               ACTUAL                  EXPECTED
+========================================================================================================
+S1   PASS    passive observational gap at n=3 == 0 (T-S2 collision, p=0)0                       0
+S1b  PASS    passive gap == 0 on the whole window                    0                       0
+S2   PASS    y_{A,3}(p) == 12                                        12                      12
+S3   PASS    y_{B,3}(p) == 17239/1440                                17239/1440              17239/1440
+S4   PASS    active observational gap y_{A,3}(p) - y_{B,3}(p) == 41/144041/1440                 41/1440
+S5   PASS    break margin (41/1440 - 1/50) == 61/7200                61/7200                 61/7200
+S6   PASS    break margin > 0 (gap exceeds the quantisation band 2*delta=1/50)61/7200                 True
+S7   PASS    gap == kappa * p_3 * |delta u_3| == 41/1440             41/1440                 41/1440
+S8   PASS    |delta u_3| == 41/288                                   41/288                  41/288
+S9   PASS    B_min_lb == (2*delta)^2/(kappa^2*|delta u_3|^2) == 20736/105062520736/1050625           20736/1050625
+S10  PASS    ||p||_2^2 == 1/25                                       1/25                    1/25
+S11  PASS    ||p||_2^2 > B_min_lb (resource budget suffices)         1/25 > 20736/1050625    True
+S12  PASS    tight: ||p||_2^2 / B_min_lb == (1/25)/(20736/1050625) > 1 but < 3ratio=42025/20736       True
+S13  PASS    kappa * p_max * |delta u_3| == 41/2880                  41/2880                 41/2880
+S14  PASS    kappa p_max |delta u_3| < 2*delta => no p exists at p_max (phase transition)41/2880 < 1/50          True
+S15  PASS    p_max^2 < B_min_lb: the box constraint alone already violates the budget1/100 < 20736/1050625   True
+S16  PASS    m_fail == m_safe - R (fail region sits exactly R below the safe margin)247/576                 247/576
+S17  PASS    p_3 threshold p* == 2*delta/(kappa*|delta u_3|) lies in (0,1/5)p*=144/1025             True
+========================================================================================================
+
+结论: 18/18 项精确通过（ALL PASS）
+破局: 主动观测差 41/1440 > 2*delta 1/50，裕度 61/7200
+资源: ||p||^2=1/25  vs  B_min_lb=20736/1050625
+JSON -> runs\02_t_s2_multimode\t_s3b_verify.json

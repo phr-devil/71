@@ -1,0 +1,228 @@
+{
+  "schema_version": "P71-CLAIMS-1.0",
+  "project": "P71",
+  "version": "P71-v1.1-FINAL",
+  "generated_by": "tools/make_registers.py",
+  "grades": {
+    "PROVED_THEOREM": "formal proof in docs/PROOFS.md",
+    "EXACT_RATIONAL_COMPUTATION": "exact fractions.Fraction computation on frozen artifacts",
+    "EMPIRICAL_PUBLIC_DATA": "statistical evidence from the public GelSight dataset",
+    "DESIGN_PREDICTION": "quantified what-if prediction; no active probing was performed"
+  },
+  "claims": [
+    {
+      "id": "T1-REACH",
+      "statement_zh": "单模态可达历史残余是精确闭区间；多模态下内集 ⊆ 真实可达集 ⊆ 认证外集，Hausdorff 距离 O(e^{-T_h/tau_M})。",
+      "evidence_grade": "PROVED_THEOREM",
+      "assumptions": [
+        "u_hist 局部绝对连续且 0<=u<=F_max",
+        "|du/dt|<=L a.e.",
+        "有限历史窗 T_h=N_h*dt"
+      ],
+      "proof_location": "docs/PROOFS.md §2",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/02_t_s2_multimode/lp_detail.json"
+      ],
+      "forbidden_generalization": "不得宣称外集顶点由单一物理预历史联合生成；只能称其满足逐模态包络可行性与前向碰撞检查。",
+      "allowed_wording": "outer-set vertices are per-mode envelope feasible and forward-collision checked, not jointly realized by one physical pre-history"
+    },
+    {
+      "id": "T2-BLIND",
+      "statement_zh": "M=2、同初值 u0、残余对消 dc1=-dc2=gamma!=0 时，零噪声连续观测下存在全时段精确碰撞，且净卸载 Minimax 风险有正下界（采样率免疫）。",
+      "evidence_grade": "PROVED_THEOREM",
+      "assumptions": [
+        "M=2",
+        "u_A(0)=u_B(0)=u0 in (0,F_max)",
+        "dc1=-dc2=gamma!=0",
+        "delta=0",
+        "dt->0"
+      ],
+      "proof_location": "docs/PROOFS.md §3",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/02_t_s2_multimode/gap_curve.csv"
+      ],
+      "forbidden_generalization": "不得写成任意两条轨迹的巧合碰撞；碰撞由共享历史构造，需显式 gamma 与可行历史。",
+      "allowed_wording": "a same-initial-load, zero-noise exact collision constructed from a shared physical history"
+    },
+    {
+      "id": "T3-NOGO",
+      "statement_zh": "纯线性黏弹性系统中，任何已知加性主动激励（开环或适定因果闭环）都不能打破被动碰撞；闭环下存在合法噪声使两世界观测与探测序列完全相同。",
+      "evidence_grade": "PROVED_THEOREM",
+      "assumptions": [
+        "线性算子 F0 = H u + C c",
+        "|e|_inf <= delta",
+        "叠加后两世界仍物理可行"
+      ],
+      "proof_location": "docs/PROOFS.md §4",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "verify/t_s3b_verify.py"
+      ],
+      "forbidden_generalization": "不得推广为任何非线性/参数化/学习方法也无效；结论仅限加性激励 + 线性系统。",
+      "allowed_wording": "no additive probing can help in the linear system; the escape requires state-dependent modulation"
+    },
+    {
+      "id": "T4-2PSTAR",
+      "statement_zh": "双线性状态依赖调制下（kappa>0 且碰撞集非空）：零噪声碰撞流形（Q0）的精确阈值 p*=2delta/(kappa du*)，严格条件 p_N>p*；任意 delta-盲对（Qdelta）的无模型精确紧阈值 2p*=4delta/(kappa du*)，严格条件 p_N>2p*，能量 4 倍；p_max<=2p* 时无法保证最坏情形分离。",
+      "evidence_grade": "PROVED_THEOREM",
+      "assumptions": [
+        "F_p = F0 + kappa u_n p_n",
+        "末端脉冲 p=(0,..,0,p_N)",
+        "|p|_inf<=p_max",
+        "du* 为任务定义的末端载荷差"
+      ],
+      "proof_location": "docs/PROOFS.md §5",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/05_a_s4b_nonprony_audit/probe_phase.csv",
+        "runs/05_a_s4b_nonprony_audit/blind_pairs.csv"
+      ],
+      "forbidden_generalization": "不得用集合直径 533/1440 替代判决间距 du*；不得把 p* 说成可认证任意 delta-盲对；p_N=p* 或 2p* 只是边界，不构成严格分离；kappa=0 或 p_max<=2p* 只能在碰撞集非空前提下表述为不可行/无法保证最坏情形分离，不得写成任意情形下逐对不可分离。",
+      "allowed_wording": "p* certifies only the zero-residual collision manifold (strict p_N>p*); 2p* certifies every delta-blind pair with 4x energy (strict p_N>2p*); p_max<=2p* means no worst-case guarantee, not per-pair impossibility"
+    },
+    {
+      "id": "A-IMMUNITY",
+      "statement_zh": "共享参数、参数无关末端门限、固定 kappa 下：D0(p;theta) >= kappa p_N du* 对所有 theta 成立；若 Theta 含名义见证则 inf_theta D0 = kappa p_N du*，故 epsilon_max=+inf 在假设域内成立。",
+      "evidence_grade": "PROVED_THEOREM",
+      "assumptions": [
+        "theta_A=theta_B=theta",
+        "S/D 由不含 theta 的末端门限定义",
+        "kappa 固定且已知",
+        "Theta 为稳定域内紧集"
+      ],
+      "proof_location": "docs/PROOFS.md §6",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/04_a_s4a_param_robust/param_robust.json"
+      ],
+      "forbidden_generalization": "不得宣称逐点等式 D0 in {floor,+inf} 对每个 theta 成立；不得把结论推广到参数相关门限或未知 kappa。",
+      "allowed_wording": "a parameter-independent lower bound plus a robust optimal equality at the nominal witness"
+    },
+    {
+      "id": "T5-BASELINE",
+      "statement_zh": "朴素参数误差包络 2delta+2E_param 是保守充分条件；在 A-S4A 参数族上临界标定误差 eps*(p3) 分别为 0.00264739%/0.00857737%/0.01598728%（p3=1/5,1/3,1/2）。",
+      "evidence_grade": "PROVED_THEOREM+EXACT_RATIONAL_COMPUTATION",
+      "assumptions": [
+        "参数盒与名义卡给定",
+        "eps 为相对标定误差",
+        "p3 取值如列"
+      ],
+      "proof_location": "docs/PROOFS.md §7.1; runs/04_a_s4a_param_robust/param_robust.json",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/04_a_s4a_param_robust/tier0_breakeven.csv",
+        "runs/04_a_s4a_param_robust/param_robust.json"
+      ],
+      "forbidden_generalization": "不得把 eps* 写成与 p3 无关的单一数字；不得宣称所有传统认证路线普遍不可能。",
+      "allowed_wording": "the uniform parameter envelope fails at eps* = 0.00264739% for p3=1/5 (and ... for 1/3, 1/2)"
+    },
+    {
+      "id": "T6-BASELINE",
+      "statement_zh": "朴素模型失配包络 2delta+2E_model 是保守充分条件；在 A-S4B 的 12 模态离散幂律谱 + 赫兹接触实例中覆盖度 0/26（真空）。",
+      "evidence_grade": "PROVED_THEOREM+EXACT_RATIONAL_COMPUTATION",
+      "assumptions": [
+        "存在一致有限 E_model 上界",
+        "A-S4B 真值模型与审计设计如报告"
+      ],
+      "proof_location": "docs/PROOFS.md §7.2; runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "evidence_files": [
+        "docs/PROOFS.md",
+        "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+        "runs/05_a_s4b_nonprony_audit/model_mismatch.csv"
+      ],
+      "forbidden_generalization": "E_model 是经验最大值而非概率界；不得写“高概率覆盖”；不得把 0/26 推广为连续谱的普适定理。",
+      "allowed_wording": "in this 12-mode discrete power-law instance the uniform envelope certifies nothing (0/26)"
+    },
+    {
+      "id": "S4B-AUDIT",
+      "statement_zh": "非同源 12 模态离散谱审计：E_abs(冻结卡)=4.701561，单次重拟合后 0.556276（27.8x 2delta），E_diff=4.607500（仅抵消 2.0%），p* 处假安全 11/11。",
+      "evidence_grade": "EXACT_RATIONAL_COMPUTATION",
+      "assumptions": [
+        "M_true=12 幂律谱 + 赫兹接触 eta=1/50",
+        "delta=1/100",
+        "du*=41/288",
+        "重拟合为单次 scipy 最小二乘"
+      ],
+      "proof_location": "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+      "evidence_files": [
+        "runs/05_a_s4b_nonprony_audit/a_s4b_audit.json",
+        "runs/05_a_s4b_nonprony_audit/falsification_card.csv",
+        "docs/A_S4B_NONPRONY_AUDIT.md"
+      ],
+      "forbidden_generalization": "0.556276 不得称为不可约下限；12 模态是连续谱的离散近似，不得宣称连续谱已被证明。",
+      "allowed_wording": "the maximum test mismatch under the specified single-refit protocol is 0.556276 (27.8x the 2delta band)"
+    },
+    {
+      "id": "S5-AUDIT1",
+      "statement_zh": "GelSight 公开数据上，rho=0.6、hat_delta=P99 时 309 个合法安全-失败对中 72 对（23.301%）被动读数不可区分；Max 档 226/309（73.139%）。",
+      "evidence_grade": "EMPIRICAL_PUBLIC_DATA",
+      "assumptions": [
+        "test shape = flat",
+        "u0 容差 1%",
+        "slip_label 由摩擦锥公式生成",
+        "面积占比标量读出",
+        "rho=0.6 为分析选择"
+      ],
+      "proof_location": "runs/06_a_s5_public_slip_audit/audit1_summary.json",
+      "evidence_files": [
+        "runs/06_a_s5_public_slip_audit/audit1_summary.json",
+        "runs/06_a_s5_public_slip_audit/passive_blind_pairs.csv"
+      ],
+      "forbidden_generalization": "不得称独立滑移传感器证实盲区；不得把盲区归因于单一机制（切向不敏感与黏弹性历史混杂，相关 0.745 vs 0.269）；不得跨 rho 挑选最优窗口。",
+      "allowed_wording": "the area-fraction readout is insensitive to the friction-cone-defined event under a pre-registered window rho=0.6"
+    },
+    {
+      "id": "S5-AUDIT2",
+      "statement_zh": "2delta_hat 判带认证为“读数相同”的 463 对中含失败端 353 对（76.242%，含 fail-fail）；同判带下合法安全-失败对的分离覆盖 237/309（76.699%）；定理 6 包络 0.02621946 覆盖 0/309。",
+      "evidence_grade": "EMPIRICAL_PUBLIC_DATA",
+      "assumptions": [
+        "train 标定（sphere+sharp）",
+        "flat 为测试",
+        "Prony tau 以帧计",
+        "Fz 作加载代理"
+      ],
+      "proof_location": "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+      "evidence_files": [
+        "runs/06_a_s5_public_slip_audit/audit2_summary.json",
+        "runs/06_a_s5_public_slip_audit/prony_mismatch_test.csv"
+      ],
+      "forbidden_generalization": "76.24% 不得写成 237 个分离对中的比例，也不得写成分类器 false-safe rate；0/309 是判据失效，不是更安全。",
+      "allowed_wording": "353/463 of pairs certified identical contain a failing trial (including fail-fail); separation coverage is 237/309"
+    },
+    {
+      "id": "S5-AUDIT3",
+      "statement_zh": "设计预测：无模型 2p* 判据需 0.00317708 的观测改变 = 前兆中位数的 1.119 倍；定理 6 判带为其 9.237 倍（= 无模型阈值的 8.253 倍）。",
+      "evidence_grade": "DESIGN_PREDICTION",
+      "assumptions": [
+        "基于实测底噪与前兆分布",
+        "kappa 未标定",
+        "数据集 p=0（无主动调制）"
+      ],
+      "proof_location": "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json",
+      "evidence_files": [
+        "runs/06_a_s5_public_slip_audit/audit3_design_prediction.json"
+      ],
+      "forbidden_generalization": "不得写成实证或“已实现主动破局”；不得把观测空间比值解释为物理探测幅值/能量。",
+      "allowed_wording": "if a 2p*-scale modulation were applied, the required observation change would be about 1.12x the natural precursor"
+    },
+    {
+      "id": "S5-SCHEME-B",
+      "statement_zh": "方案 B 单 shard 全分辨率对照：13/13 盲对仍盲（比值 0.149–0.983），排除降采样伪影。",
+      "evidence_grade": "EMPIRICAL_PUBLIC_DATA",
+      "assumptions": [
+        "单 shard flat/batch_1",
+        "delta_hat_B 由该 shard 自身无接触帧标定（label-free）",
+        "13 对子样本"
+      ],
+      "proof_location": "runs/06_a_s5_public_slip_audit/readout_b_control.json",
+      "evidence_files": [
+        "runs/06_a_s5_public_slip_audit/readout_b_control.json",
+        "runs/06_a_s5_public_slip_audit/readout_b_control.csv"
+      ],
+      "forbidden_generalization": "13/13 不得推广为全库结论；该对照是鲁棒性检查，不是认证。",
+      "allowed_wording": "a single-shard full-resolution control (13/13 still blind) rules out a downsampling artifact"
+    }
+  ]
+}

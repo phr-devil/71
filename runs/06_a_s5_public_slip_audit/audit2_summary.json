@@ -1,0 +1,74 @@
+{
+  "stage": "audit2",
+  "claim_scope": "Fz is used as the loading proxy because displacement u is not recorded; absolute tau is in FRAMES (no timestamps in the dataset).",
+  "fit": {
+    "tau_frames": [
+      3,
+      24
+    ],
+    "coef_c0_a1_a2": [
+      -0.00070714,
+      0.02427849,
+      0.00371039
+    ],
+    "train_rms": 0.00392445,
+    "train_shapes": [
+      "sphere",
+      "sharp"
+    ],
+    "n_train_trials": 1062,
+    "force_scale_N": 1.88811,
+    "grid": "29 (tau1,tau2) combos, train-only selection"
+  },
+  "E_model_test": {
+    "max": 0.01231546,
+    "p99": 0.01013076,
+    "p95": 0.0080657,
+    "rms": 0.00410077,
+    "median": 0.00296522
+  },
+  "E_over_2delta": 7.753,
+  "delta_hat_used": 0.0007942708333333334,
+  "band_comparison": [
+    {
+      "rule": "2delta",
+      "band": 0.00158854,
+      "rho": 0.6,
+      "u0_tolerance": 0.01,
+      "n_matched_pairs": 1185,
+      "n_certified_identical": 463,
+      "n_certified_with_a_failing_trial": 353,
+      "false_safe_rate": 0.762419,
+      "n_admissible_safe_vs_fail": 309,
+      "n_admissible_separated": 237,
+      "coverage": 0.76699
+    },
+    {
+      "rule": "2delta+2E_max",
+      "band": 0.02621946,
+      "rho": 0.6,
+      "u0_tolerance": 0.01,
+      "n_matched_pairs": 1185,
+      "n_certified_identical": 1185,
+      "n_certified_with_a_failing_trial": 886,
+      "false_safe_rate": 0.747679,
+      "n_admissible_safe_vs_fail": 309,
+      "n_admissible_separated": 0,
+      "coverage": 0.0
+    },
+    {
+      "rule": "2delta+2E_p99",
+      "band": 0.02185006,
+      "rho": 0.6,
+      "u0_tolerance": 0.01,
+      "n_matched_pairs": 1185,
+      "n_certified_identical": 1185,
+      "n_certified_with_a_failing_trial": 886,
+      "false_safe_rate": 0.747679,
+      "n_admissible_safe_vs_fail": 309,
+      "n_admissible_separated": 0,
+      "coverage": 0.0
+    }
+  ],
+  "n_test_trials": 298
+}

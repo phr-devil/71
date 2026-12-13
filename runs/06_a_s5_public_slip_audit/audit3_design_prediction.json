@@ -1,0 +1,25 @@
+{
+  "stage": "audit3",
+  "status": "PREDICTION - the public dataset has no active probing (p = 0 offline)",
+  "delta_hat_used": 0.0007942708333333334,
+  "empirical_precursor": {
+    "definition": "median over admissible safe-vs-fail pairs of max_t |y_A - y_B| in the observation window at rho=0.6, tol=1%",
+    "n_pairs": 309,
+    "median_dy": 0.00283854,
+    "p10": 0.00097396,
+    "p90": 0.00472396
+  },
+  "required_modulation_observation_change": {
+    "rule": "blind-pair guaranteed separation needs kappa*p3*du* > 4*delta",
+    "no_model_2p_star": 0.00317708,
+    "as_multiple_of_delta": 4.0,
+    "as_fraction_of_full_y_range": 0.071075,
+    "required_p3_relative_to_precursor": 1.119266
+  },
+  "theorem6_comparison": {
+    "band": 0.02621946,
+    "as_multiple_of_2delta": 16.505,
+    "extra_factor_vs_no_model": 8.253,
+    "verdict": "theorem 6 requires an observation change 8.3x larger than the model-free 4*delta budget"
+  }
+}

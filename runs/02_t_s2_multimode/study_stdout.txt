@@ -1,0 +1,33 @@
+=== 包络不变集自检: z_{k,n} = s_{k,n} - gE_k u_n ∈ [-gE_k F_max, 0] ===
+  trials=400  violations=0  min_slack_lo={'0': '0', '1': '0'}  max_slack_hi={'0': '0', '1': '0'}
+
+=== 双世界碰撞 LP: C_in vs C_out ===
+ N_h |        OPT_in(q)           R_in |       OPT_out(q)          R_out |         gap(R)      gap/a2^Nh
+----------------------------------------------------------------------------------------------------------------------
+   2 |           41/288         41/576 |        3649/5472     3649/10944 |      1435/5472      1435/3078
+   4 |         533/1440       533/2880 |       7831/17280     7831/34560 |       287/6912       287/2187
+   8 |         533/1440       533/2880 |    103771/276480  103771/552960 |     287/110592    4592/177147
+  16 |         533/1440       533/2880 | 26199451/70778880 26199451/141557760 |   287/28311552 1175552/1162261467
+
+CSV -> runs\02_t_s2_multimode\gap_curve.csv
+
+=== 断言 ===
+A2-1       PASS  N_h=2: OPT_in <= OPT_out                                       [41/576 <= 3649/10944]
+A4-1       PASS  N_h=4: OPT_in <= OPT_out                                       [533/2880 <= 7831/34560]
+A8-1       PASS  N_h=8: OPT_in <= OPT_out                                       [533/2880 <= 103771/552960]
+A16-1      PASS  N_h=16: OPT_in <= OPT_out                                      [533/2880 <= 26199451/141557760]
+A2-2       PASS  N_h=2: OPT_in >= 41/576                                        [41/576]
+A4-2       PASS  N_h=4: OPT_in >= 41/576                                        [533/2880]
+A8-2       PASS  N_h=8: OPT_in >= 41/576                                        [533/2880]
+A16-2      PASS  N_h=16: OPT_in >= 41/576                                       [533/2880]
+B1         PASS  N_h=2: OPT_in == 41/576 exactly (T-S2 witness is LP-optimal)   [41/576]
+B2         PASS  N_h=2: the C_in vertex reproduces u_B componentwise            [{'u_-2': '7', 'u_-1': '15', 'u_1': '119/12', 'u_2': '79/8', 'u_3': '2839/288'}]
+B3         PASS  every C_in vertex re-simulates to an exact collision (max|y-10| == 0) [['0', '0', '0', '0']]
+B4         PASS  every LP vertex is physically admissible (box + step bound)    [['8', '8', '8', '8']]
+B8         PASS  every C_out vertex is realisable by a bounded pre-history and still collides exactly [[(True, '0'), (True, '0'), (True, '0'), (True, '0')]]
+B5         PASS  gap strictly decreasing in N_h                                 [1435/5472 > 287/6912 > 287/110592 > 287/28311552]
+B6         PASS  gap = O(alpha_2^{N_h}): gap/alpha_2^{N_h} is non-increasing    [0.4662 > 0.1312 > 0.0259 > 0.0010]
+B7         PASS  sharp rate: gap/alpha_1^{N_h} is constant for N_h>=4, so the gap decays exactly like alpha_1^{N_h}=2^{-N_h} [287/432 = 287/432 = 287/432]
+
+结论: 16/16 项通过（ALL PASS）
+JSON -> runs\02_t_s2_multimode\lp_detail.json

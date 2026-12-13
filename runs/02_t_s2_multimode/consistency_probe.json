@@ -1,0 +1,220 @@
+{
+  "probe": "t_s2_consistency_probe",
+  "purpose": "separate model-independent identities from model-dependent ones",
+  "spec": {
+    "M": 2,
+    "g": "1",
+    "E_inf": "1",
+    "E": [
+      "1",
+      "1"
+    ],
+    "alpha": [
+      "1/2",
+      "3/4"
+    ],
+    "F_max": "20",
+    "L_dt": "8",
+    "u0": "10",
+    "delta": "0",
+    "u_A": [
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "u_B": [
+      "7",
+      "15",
+      "10",
+      "119/12",
+      "79/8",
+      "2839/288"
+    ],
+    "history_window": [
+      -2,
+      -1,
+      0
+    ],
+    "observation_window": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "operator_used": "canonical: s_{k,n}=(1-a_k)s_{k,n-1}+a_k g u_n, s_{k,-2}=0, y_n=sum_k E_k s_{k,n}+E_inf r_tail_n, r_tail=0",
+  "checks": [
+    {
+      "id": "P2_common_initial_value",
+      "status": "PASS",
+      "claim": "u_A,0 == u_B,0 == 10",
+      "actual": "('10', '10')",
+      "note": "index n=0 is entry 2 of each 6-tuple (window -2..3)"
+    },
+    {
+      "id": "P3_box",
+      "status": "PASS",
+      "claim": "0 <= u_n <= 20 for all n in A and B",
+      "actual": "15",
+      "note": ""
+    },
+    {
+      "id": "P3_slew",
+      "status": "PASS",
+      "claim": "|u_{n+1}-u_n| <= 8 for all n in A and B",
+      "actual": "max=8",
+      "note": "the history step -2 -> -1 is exactly saturated (=L*dt)"
+    },
+    {
+      "id": "P6_abs_risk",
+      "status": "PASS",
+      "claim": "absolute risk lower bound == 41/576",
+      "actual": "41/576",
+      "note": "Delta = |u_B,3-u_A,3| = 41/288; risk = Delta/2  (Le Cam two-point)"
+    },
+    {
+      "id": "P6_norm_risk",
+      "status": "PASS",
+      "claim": "normalised risk lower bound == 41/11520",
+      "actual": "41/11520",
+      "note": "= 41/576 / F_max"
+    },
+    {
+      "id": "P4_c_coefficients",
+      "status": "FAIL",
+      "claim": "c_{B,1} == -1, c_{B,2} == 1 at n=0",
+      "actual": "[Fraction(28, 79), Fraction(51, 79)]",
+      "note": "REFUTED under the canonical operator: the history (7,15) is common-mode, not null-mode"
+    },
+    {
+      "id": "P5_observation_identity",
+      "status": "FAIL",
+      "claim": "max_n |y_A,n - y_B,n| == 0 on n in {0,1,2,3}",
+      "actual": "79/16",
+      "note": "REFUTED under the canonical operator; residual at n=0 is 79/16"
+    }
+  ],
+  "measurements": {
+    "states_A": {
+      "-2": [
+        "0",
+        "0"
+      ],
+      "-1": [
+        "5",
+        "15/2"
+      ],
+      "0": [
+        "15/2",
+        "75/8"
+      ],
+      "1": [
+        "35/4",
+        "315/32"
+      ],
+      "2": [
+        "75/8",
+        "1275/128"
+      ],
+      "3": [
+        "155/16",
+        "5115/512"
+      ]
+    },
+    "states_B": {
+      "-2": [
+        "0",
+        "0"
+      ],
+      "-1": [
+        "7/2",
+        "21/4"
+      ],
+      "0": [
+        "37/4",
+        "201/16"
+      ],
+      "1": [
+        "77/8",
+        "681/64"
+      ],
+      "2": [
+        "469/48",
+        "2585/256"
+      ],
+      "3": [
+        "943/96",
+        "10169/1024"
+      ]
+    },
+    "e0": [
+      "7/4",
+      "51/16"
+    ],
+    "E_dot_e0": "79/16",
+    "c0_normalised": [
+      "28/79",
+      "51/79"
+    ],
+    "y_A": {
+      "0": "135/8",
+      "1": "595/32",
+      "2": "2475/128",
+      "3": "10075/512"
+    },
+    "y_B": {
+      "0": "349/16",
+      "1": "1297/64",
+      "2": "15259/768",
+      "3": "60683/3072"
+    },
+    "dy": {
+      "0": "79/16",
+      "1": "107/64",
+      "2": "409/768",
+      "3": "233/3072"
+    },
+    "Delta_at_node_3": "41/288",
+    "collision_system": {
+      "unknowns": [
+        -2,
+        -1,
+        1,
+        2,
+        3
+      ],
+      "rank": 4,
+      "nullity": 1,
+      "E_FG": "7/16",
+      "E_G": "5/4"
+    }
+  },
+  "structural": [
+    {
+      "id": "F1",
+      "claim": "the delivered risk constant is a Le Cam two-point bound of the delivered witness",
+      "evidence": "|u_B,3-u_A,3| = 41/288; (41/288)/2 = 41/576 = 41/576; /F_max = 41/11520 = 41/11520"
+    },
+    {
+      "id": "F2",
+      "claim": "under any per-mode causal filter with E=(1,1), the observation-collision set is trivial: E.(F*e_0) = (alpha_2-alpha_1)*rho != 0 forces rho = 0",
+      "evidence": "E.G = 5/4 != 0 so d_0=0 leaves e_1 = F e_0; E.F.e_0 = (1/4)*rho; rank 4 of 5 unknowns leaves nullity 1 only on d_3, which enters no observation"
+    },
+    {
+      "id": "F3",
+      "claim": "the delivered history (7,15) is common-mode, not null-mode, for any causal 2-mode smoother",
+      "evidence": "E.e_0 = 79/16; nullity needs 3*sum(A_k) = 5*sum(B_k) i.e. older-tap/newer-tap ratio 5/3 > 1, impossible for a causal normalised smoothing kernel"
+    }
+  ],
+  "summary": {
+    "model_independent_pass": true,
+    "model_dependent_refuted": [
+      "P4_c_coefficients",
+      "P5_observation_identity"
+    ]
+  },
+  "sha256": "c81372a88fdc4e9ed957035583d5b934dcee812bb5f1566926d7013bd5b2f58c"
+}

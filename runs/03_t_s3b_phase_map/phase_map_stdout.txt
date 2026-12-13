@@ -1,0 +1,127 @@
+======================================================================================================================
+A-S3B 相变图谱  N_h=8  M=2  kappa=1  R_wit=41/576  Δu*=41/288
+m_safe=1/2  m_fail=247/576  mu=1/2  F_t=9/2  F_max=20
+======================================================================================================================
+P1      PASS  m_fail == m_safe - R_wit (fail edge pinned to the T-S2 witness risk) [247/576 == 1/2 - 41/576]
+P2      PASS  Δu* == 2 R_wit == 41/288                                             [41/288]
+P3      PASS  mu == m_safe (prior weight coincides with the safe margin)           [1/2 == 1/2]
+P4      PASS  F_t >= Δu* (displacement budget non-binding)                         [9/2 >= 41/288]
+
+=== 1. 单坐标单位探测增益 g_n = D(e_n) ===
+  n=0: D(e_n) = 0  (0.0000000000)
+  n=1: D(e_n) = 1/12  (0.0833333333)
+  n=2: D(e_n) = 1/8  (0.1250000000)
+  n=3: D(e_n) = 41/288  (0.1423611111)
+  argmax = [3]
+G1      PASS  g_0 == 0 (the shared initial value carries no probe gain)            [0]
+G2      PASS  g_2 == 1/8 == |u_{B,2} - u_0| (live, but dominated by the terminal node) [1/8]
+G3      PASS  g_3 == Δu* == 41/288 and g_3 is the maximal single-node gain         [g_3=41/288, argmax=[3]]
+G4      PASS  g_1 == 1/12 == |u_{B,1} - u_0| < g_2 < g_3 (node order is by gain)   [1/12 < 1/8 < 41/288]
+
+=== 2. D(p) 对 p_3 精确线性 & 窗口不变性 ===
+  p_3= 1/20  D=     41/5760  κp_3Δu*=     41/5760  OK
+  p_3= 1/10  D=     41/2880  κp_3Δu*=     41/2880  OK
+  p_3=  1/5  D=     41/1440  κp_3Δu*=     41/1440  OK
+  p_3=  1/4  D=     41/1152  κp_3Δu*=     41/1152  OK
+  p_3=  1/2  D=      41/576  κp_3Δu*=      41/576  OK
+L1      PASS  D(0,0,0,p_3) == kappa p_3 Δu* exactly, for all 5 tested p_3          [41/5760, 41/2880, 41/1440, 41/1152, 41/576]
+  N_h= 2: D(1/5) = 41/1440
+  N_h= 4: D(1/5) = 41/1440
+  N_h= 8: D(1/5) = 41/1440
+  N_h=16: D(1/5) = 41/1440
+L2      PASS  D is invariant to the history window (N_h in {2,4,8,16})             [41/1440 = 41/1440 = 41/1440 = 41/1440]
+L3      PASS  spreading budget onto n<=2 leaves D at the terminal floor kappa p_3 Δu* (extra coordinates are idle) [D(1/10,1/10,1/10,1/5)=41/1440 == 41/1440]
+
+=== 2b. 全探测族上界（|p_n| <= p_max） ===
+  p=['0.0', '0.0', '0.0', '0.2']  D=   41/1440  floor=   41/1440  ub=    41/576
+  p=['0.2', '0.0', '0.0', '0.0']  D=         0  floor=         0  ub=    41/576
+  p=['0.0', '0.2', '0.0', '0.0']  D=      1/60  floor=         0  ub=    41/576
+  p=['0.0', '0.0', '0.2', '0.2']  D=   41/1440  floor=   41/1440  ub=    41/576
+  p=['0.2', '0.2', '0.2', '0.2']  D=   41/1440  floor=   41/1440  ub=    41/576
+  p=['0.1', '0.2', '0.3', '0.05']  D=      3/80  floor=   41/5760  ub=    41/576
+  p=['0.5', '0.0', '0.0', '0.0']  D=         0  floor=         0  ub=    41/576
+  p=['0.0', '0.5', '0.0', '0.0']  D=      1/24  floor=         0  ub=    41/576
+  p=['0.5', '0.5', '0.5', '0.5']  D=    41/576  floor=    41/576  ub=    41/576
+  p=['0.3333333333333333', '0.14285714285714285', '0.09090909090909091', '0.07692307692307693']  D=      1/84  floor=   41/3744  ub=    41/576
+U1      PASS  D(p) <= kappa p_max Δu* for every cap-constrained probe (no probe can beat the boundary at p_max=1/2) [ub=41/576]
+U2      PASS  D(p) >= kappa p_3 Δu* (terminal floor) for every probe               [floor respected in all 10 probes]
+
+=== 3. 相变网格：δ × p_max ===
+      δ                     p*  p_max      status                  B_min       D(p_max)
+---------------------------------------------------------------------------------------
+  0.002               144/5125   0.05   breakable         20736/26265625        41/5760
+  0.002               144/5125   0.10   breakable         20736/26265625        41/2880
+  0.002               144/5125   0.15   breakable         20736/26265625        41/1920
+  0.002               144/5125   0.20   breakable         20736/26265625        41/1440
+  0.002               144/5125   0.25   breakable         20736/26265625        41/1152
+  0.002               144/5125   0.30   breakable         20736/26265625         41/960
+  0.002               144/5125   0.35   breakable         20736/26265625       287/5760
+  0.002               144/5125   0.40   breakable         20736/26265625         41/720
+  0.002               144/5125   0.45   breakable         20736/26265625         41/640
+  0.002               144/5125   0.50   breakable         20736/26265625         41/576
+  0.005                72/1025   0.05  infeasible                   None        41/5760
+  0.005                72/1025   0.10   breakable           5184/1050625        41/2880
+  0.005                72/1025   0.15   breakable           5184/1050625        41/1920
+  0.005                72/1025   0.20   breakable           5184/1050625        41/1440
+  0.005                72/1025   0.25   breakable           5184/1050625        41/1152
+  0.005                72/1025   0.30   breakable           5184/1050625         41/960
+  0.005                72/1025   0.35   breakable           5184/1050625       287/5760
+  0.005                72/1025   0.40   breakable           5184/1050625         41/720
+  0.005                72/1025   0.45   breakable           5184/1050625         41/640
+  0.005                72/1025   0.50   breakable           5184/1050625         41/576
+  0.010               144/1025   0.05  infeasible                   None        41/5760
+  0.010               144/1025   0.10  infeasible                   None        41/2880
+  0.010               144/1025   0.15   breakable          20736/1050625        41/1920
+  0.010               144/1025   0.20   breakable          20736/1050625        41/1440
+  0.010               144/1025   0.25   breakable          20736/1050625        41/1152
+  0.010               144/1025   0.30   breakable          20736/1050625         41/960
+  0.010               144/1025   0.35   breakable          20736/1050625       287/5760
+  0.010               144/1025   0.40   breakable          20736/1050625         41/720
+  0.010               144/1025   0.45   breakable          20736/1050625         41/640
+  0.010               144/1025   0.50   breakable          20736/1050625         41/576
+  0.020               288/1025   0.05  infeasible                   None        41/5760
+  0.020               288/1025   0.10  infeasible                   None        41/2880
+  0.020               288/1025   0.15  infeasible                   None        41/1920
+  0.020               288/1025   0.20  infeasible                   None        41/1440
+  0.020               288/1025   0.25  infeasible                   None        41/1152
+  0.020               288/1025   0.30   breakable          82944/1050625         41/960
+  0.020               288/1025   0.35   breakable          82944/1050625       287/5760
+  0.020               288/1025   0.40   breakable          82944/1050625         41/720
+  0.020               288/1025   0.45   breakable          82944/1050625         41/640
+  0.020               288/1025   0.50   breakable          82944/1050625         41/576
+
+=== 4. 精确相变边界与 lb / ub 对比 ===
+      δ              p*(δ)             B_min^lb    B_suff(p_max=1/2)          ub/lb
+  0.002           144/5125       20736/26265625                  1/4       316.6670
+  0.005            72/1025         5184/1050625                  1/4        50.6667
+  0.010           144/1025        20736/1050625                  1/4        12.6667
+  0.020           288/1025        82944/1050625                  1/4         3.1667
+
+=== 5. 对偶证书（强对偶间隙必须为 0） ===
+  δ=0.002  p_3=p*=144/5125  primal=1/250  dual=1/250  gap=0  (eq=8, le=102)
+  δ=0.005  p_3=p*=72/1025  primal=1/100  dual=1/100  gap=0  (eq=8, le=102)
+  δ=0.010  p_3=p*=144/1025  primal=1/50  dual=1/50  gap=0  (eq=8, le=102)
+  δ=0.020  p_3=p*=288/1025  primal=1/25  dual=1/25  gap=0  (eq=8, le=102)
+D1      PASS  at p_3 = p*(δ) the exact LP returns D == 2δ (boundary is sharp)      [1/250==1/250, 1/100==1/100, 1/50==1/50, 1/25==1/25]
+D2      PASS  zero strong-duality gap at every boundary point (optimality certified) [0, 0, 0, 0]
+B1      PASS  status == breakable  <=>  p_max > p*(δ), for all 40 cells            [40 cells]
+B2      PASS  B_min == p*(δ)^2 whenever breakable, +inf otherwise                  [exact]
+B3      PASS  D(p_max) == kappa p_max Δu* in every cell (closed form == LP)        [40/40]
+B4      PASS  B_min is independent of p_max inside the breakable region (the cap only decides feasibility) [one value per delta]
+B5      PASS  every LP vertex is physically admissible, realisable and collides exactly [40/40]
+
+=== 7. HiGHS 交叉验证（浮点，仅作独立复核） ===
+  δ=0.002  exact=       1/250  HiGHS=0.004000000000  rel_err=8.674e-16
+  δ=0.005  exact=       1/100  HiGHS=0.010000000000  rel_err=8.674e-16
+  δ=0.010  exact=        1/50  HiGHS=0.020000000000  rel_err=8.674e-16
+  δ=0.020  exact=        1/25  HiGHS=0.040000000000  rel_err=8.674e-16
+H1      PASS  HiGHS agrees with the exact optimum on all boundary LPs              [worst=8.67e-16]
+
+结论: 21/21 项通过（ALL PASS）
+
+CSV  -> runs\03_t_s3b_phase_map\phase_map.csv
+CSV  -> runs\03_t_s3b_phase_map\phase_boundary.csv
+CSV  -> runs\03_t_s3b_phase_map\coordinate_gain.csv
+CSV  -> runs\03_t_s3b_phase_map\dual_certificates.csv
+JSON -> runs\03_t_s3b_phase_map\phase_map.json
+SVG  -> runs\03_t_s3b_phase_map\phase_map.svg

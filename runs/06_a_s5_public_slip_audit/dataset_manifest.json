@@ -1,0 +1,420 @@
+{
+  "stage": "0 (legality + structure pre-audit)",
+  "generated_by": "src/a_s5_public_slip_audit.py --stage manifest",
+  "dataset": {
+    "name": "facebook/gelsight-force-estimation",
+    "hw": "GelSight Mini (marker-free) + ATI nano17 F/T sensor",
+    "hf_repo": "https://huggingface.co/datasets/facebook/gelsight-force-estimation",
+    "commit": "136db55485b6501605b1d2648ce0fe44740e302e",
+    "commit_url": "https://huggingface.co/datasets/facebook/gelsight-force-estimation/commit/136db55485b6501605b1d2648ce0fe44740e302e",
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "citation": "Higuera et al., Sparsh: Self-supervised touch representations for vision-based tactile sensing, CoRL 2024",
+    "part_of": "TacBench",
+    "accessed_utc": "2026-12-12"
+  },
+  "access": {
+    "method": "HTTPS GET via huggingface.co resolve endpoint (label pickles only)",
+    "downloaded_files": "9 of 9 existing label pickles across 3 shapes / 9 batches",
+    "NOT_downloaded": "all tactile image pickles (dataset_gelsight_*.pkl, org_dataset_gelsight_*.pkl)",
+    "total_upstream_repo_size": "52.8 GB (per HF dataset card)"
+  },
+  "schema": {
+    "top_level": {
+      "in_contact": "ndarray float64 (N_frames,) in {0,1}",
+      "trajectories": "dict[int -> dict]"
+    },
+    "trajectory_fields": {
+      "indexes": "list[int] global frame indices into the tactile frame array",
+      "forces": "ndarray (T,3) float64, Newtons, columns = (Fx, Fy, Fz); Fz is normal",
+      "forces_slip": "ndarray (T',3) float64, subset of forces at slip-eligible frames",
+      "poses": "ndarray (T'',7) float64, end-effector pose (mm/deg-like, not used in audit)",
+      "slip_label": "ndarray (T,) float64 in {0,1}, friction-cone derived",
+      "coef_friction": "float, per-trial constant",
+      "delta_forces": "ndarray (T,3), present but all-zero for flat/sharp batches",
+      "delta_mag_shear": "ndarray (T,), == ||delta_forces[:, :2]|| (force-derived, NOT tactile)",
+      "delta_mag_normal": "ndarray (T,), == delta_forces[:, 2] (force-derived, NOT tactile)"
+    },
+    "unit_evidence": "config/data/gelsight_force.yaml: max_abs_forceXYZ: [1.5, 1.5, 2.0] # N",
+    "axis_evidence": "slip_label reproduced 100% by mu*|F[:,2]| - ||F[:,0:2]|| <= 0 on all trials; z-axis interpretation confirmed."
+  },
+  "counts": {
+    "n_trials": 1360,
+    "n_frames_recorded": 156736,
+    "n_frames_in_contact": 115391,
+    "n_force_samples_in_trajectories": 91264,
+    "shapes": [
+      "flat",
+      "sharp",
+      "sphere"
+    ],
+    "n_batches": 9,
+    "trials_per_shape": {
+      "flat": 298,
+      "sharp": 304,
+      "sphere": 758
+    },
+    "batches_per_shape": {
+      "flat": 2,
+      "sharp": 2,
+      "sphere": 5
+    },
+    "T_quantiles": {
+      "0": 6,
+      "0.5": 67,
+      "0.95": 121,
+      "1.0": 145
+    },
+    "fz0_range": [
+      0.06152335316121427,
+      0.414723714792234
+    ],
+    "fz_max_range": [
+      0.06611836608981916,
+      1.8881099397166992
+    ],
+    "ft_max_p95": 1.038864573902203,
+    "slip_frac_overall": 0.36510172384442163,
+    "mu_distribution": {
+      "0.2": 201,
+      "0.24": 6,
+      "0.27": 3,
+      "0.29": 2,
+      "0.3": 1148
+    },
+    "cone_agreement_min": 1.0
+  },
+  "files": [
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/flat/batch_1/dataset_slip_forces.pkl",
+      "sha256": "346cbb110874306f641aa4bf800c23fa591b6ef2205be34d2674a639bff318ae",
+      "bytes": 1197081,
+      "shape": "flat",
+      "batch": "batch_1",
+      "n_trials": 151,
+      "n_frames_in_contact_vector": 15259,
+      "in_contact_true_frac": 0.6126875942066977,
+      "alignment_offset_counts": {
+        "5": 151
+      },
+      "trial_len_min_med_max": [
+        6,
+        42,
+        91
+      ],
+      "mu_values": {
+        "0.2": 28,
+        "0.24": 2,
+        "0.3": 121
+      },
+      "slip_frac_mean": 0.4704159797465846,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/flat/batch_2/dataset_slip_forces.pkl",
+      "sha256": "1a5182add98ad5d8d2a8dc0e9589751752265588e5b8d5dfee6290209cddd419",
+      "bytes": 1132155,
+      "shape": "flat",
+      "batch": "batch_2",
+      "n_trials": 147,
+      "n_frames_in_contact_vector": 14550,
+      "in_contact_true_frac": 0.6103092783505155,
+      "alignment_offset_counts": {
+        "5": 147
+      },
+      "trial_len_min_med_max": [
+        6,
+        41,
+        83
+      ],
+      "mu_values": {
+        "0.2": 24,
+        "0.27": 1,
+        "0.29": 1,
+        "0.3": 121
+      },
+      "slip_frac_mean": 0.4901119268673817,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sharp/batch_1/dataset_slip_forces.pkl",
+      "sha256": "c5db850385097cbfab5642ed713ea2cfbbb1e1931046e4ccb346e078852c0ef8",
+      "bytes": 1811765,
+      "shape": "sharp",
+      "batch": "batch_1",
+      "n_trials": 153,
+      "n_frames_in_contact_vector": 18380,
+      "in_contact_true_frac": 0.7596300326441785,
+      "alignment_offset_counts": {
+        "5": 153
+      },
+      "trial_len_min_med_max": [
+        7,
+        82,
+        140
+      ],
+      "mu_values": {
+        "0.2": 22,
+        "0.24": 1,
+        "0.3": 130
+      },
+      "slip_frac_mean": 0.33585896155539346,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sharp/batch_2/dataset_slip_forces.pkl",
+      "sha256": "5758f27580930cbeec6eac6618ec1f0656d6c956a505fbedb970138bade87fd0",
+      "bytes": 1604788,
+      "shape": "sharp",
+      "batch": "batch_2",
+      "n_trials": 151,
+      "n_frames_in_contact_vector": 16976,
+      "in_contact_true_frac": 0.7316211121583411,
+      "alignment_offset_counts": {
+        "5": 151
+      },
+      "trial_len_min_med_max": [
+        8,
+        63,
+        145
+      ],
+      "mu_values": {
+        "0.2": 20,
+        "0.27": 1,
+        "0.3": 130
+      },
+      "slip_frac_mean": 0.39355091826965727,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sphere/batch_1/dataset_slip_forces.pkl",
+      "sha256": "261712be260d70d84085ce7d1e93faa4105a7f30b721f48fd8c46f1685059288",
+      "bytes": 1654631,
+      "shape": "sphere",
+      "batch": "batch_1",
+      "n_trials": 148,
+      "n_frames_in_contact_vector": 17288,
+      "in_contact_true_frac": 0.7666011105969459,
+      "alignment_offset_counts": {
+        "0": 148
+      },
+      "trial_len_min_med_max": [
+        6,
+        79,
+        138
+      ],
+      "mu_values": {
+        "0.2": 18,
+        "0.3": 130
+      },
+      "slip_frac_mean": 0.3491474095422293,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sphere/batch_2/dataset_slip_forces.pkl",
+      "sha256": "055b2cd5267e49f7698c40283b03dae99519098047fe3a26b603f1d1ad616b9c",
+      "bytes": 1770133,
+      "shape": "sphere",
+      "batch": "batch_2",
+      "n_trials": 154,
+      "n_frames_in_contact_vector": 18619,
+      "in_contact_true_frac": 0.7828562221386756,
+      "alignment_offset_counts": {
+        "0": 154
+      },
+      "trial_len_min_med_max": [
+        8,
+        80,
+        134
+      ],
+      "mu_values": {
+        "0.2": 20,
+        "0.3": 134
+      },
+      "slip_frac_mean": 0.33361154153599243,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sphere/batch_3/dataset_slip_forces.pkl",
+      "sha256": "1da4ea1796a315a52acd144e2a7dbc76d66f98ed42dd44bd4dd4c860958bb13f",
+      "bytes": 1665584,
+      "shape": "sphere",
+      "batch": "batch_3",
+      "n_trials": 152,
+      "n_frames_in_contact_vector": 17865,
+      "in_contact_true_frac": 0.7536523929471033,
+      "alignment_offset_counts": {
+        "0": 152
+      },
+      "trial_len_min_med_max": [
+        6,
+        69,
+        136
+      ],
+      "mu_values": {
+        "0.2": 32,
+        "0.29": 1,
+        "0.3": 119
+      },
+      "slip_frac_mean": 0.3182615334830236,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sphere/batch_4/dataset_slip_forces.pkl",
+      "sha256": "6769186f17f716c7383090f1d0c9ed56d2331238904bac0af315784dd36c1d86",
+      "bytes": 1834429,
+      "shape": "sphere",
+      "batch": "batch_4",
+      "n_trials": 152,
+      "n_frames_in_contact_vector": 18800,
+      "in_contact_true_frac": 0.7775,
+      "alignment_offset_counts": {
+        "0": 152
+      },
+      "trial_len_min_med_max": [
+        6,
+        82,
+        135
+      ],
+      "mu_values": {
+        "0.2": 19,
+        "0.24": 3,
+        "0.27": 1,
+        "0.3": 129
+      },
+      "slip_frac_mean": 0.301650351125499,
+      "cone_agree_min": 1.0
+    },
+    {
+      "local_path": "data/a_s5_raw/gelsight_force/sphere/batch_5/dataset_slip_forces.pkl",
+      "sha256": "58d4ccca625c6a63f0b7285726bbf6f192761d21d599ca037e1b5d87a200d38b",
+      "bytes": 1865675,
+      "shape": "sphere",
+      "batch": "batch_5",
+      "n_trials": 152,
+      "n_frames_in_contact_vector": 18999,
+      "in_contact_true_frac": 0.7826727722511712,
+      "alignment_offset_counts": {
+        "0": 152
+      },
+      "trial_len_min_med_max": [
+        12,
+        83,
+        138
+      ],
+      "mu_values": {
+        "0.2": 18,
+        "0.3": 134
+      },
+      "slip_frac_mean": 0.2984859736262652,
+      "cone_agree_min": 1.0
+    }
+  ],
+  "upstream_code": [
+    {
+      "local_path": "data/a_s5_raw/upstream_code/src_digit_utils.py",
+      "sha256": "8bfc5e3c255ec7617236e41ad6112e001d59badf7da94b2fe81dbf20d6b5103c",
+      "bytes": 6956,
+      "role": "upstream loader / label-derivation / config (semantic evidence)"
+    },
+    {
+      "local_path": "data/a_s5_raw/upstream_code/src_gelsight_force.yaml",
+      "sha256": "093f2ebc36ad1969b876974c4d806ee310a22f950dc5e77f107bef0594047e22",
+      "bytes": 1422,
+      "role": "upstream loader / label-derivation / config (semantic evidence)"
+    },
+    {
+      "local_path": "data/a_s5_raw/upstream_code/src_slip_labelling.py",
+      "sha256": "1cb25630c7a1721742d937659a1c9e3b11f5bdd4ab4129e490816943b3b1a46d",
+      "bytes": 12575,
+      "role": "upstream loader / label-derivation / config (semantic evidence)"
+    },
+    {
+      "local_path": "data/a_s5_raw/upstream_code/src_vision_based_forces_slip_probes.py",
+      "sha256": "ae9b931ebfba54691b2037b68c1d7654ddb54b0edca07d7c82b6c4a9f9e908d3",
+      "bytes": 8423,
+      "role": "upstream loader / label-derivation / config (semantic evidence)"
+    }
+  ],
+  "planned_split": {
+    "status": "APPROVED_AND_EXECUTED",
+    "primary": {
+      "scheme": "leave-one-indenter-shape-out (object-level, disjoint files)",
+      "train": {
+        "shapes": [
+          "sphere",
+          "sharp"
+        ],
+        "trials": 1062
+      },
+      "test": {
+        "shapes": [
+          "flat"
+        ],
+        "trials": 298
+      },
+      "rationale": "Indenter geometry is the only true object/contact-mechanics class in this dataset; holding out 'flat' keeps every test trial from a session family never seen in training. Files are disjoint -> no frame-level leakage by construction.",
+      "risk": "flat has the widest normal-load range (up to ~1.49 N), so the held-out set is also an extrapolation test; a large E_model is expected and is the object of study, not a bug."
+    },
+    "secondary": {
+      "scheme": "leave-one-batch-out within sphere",
+      "note": "same geometry, different sessions; isolates session/calibration shift from shape shift."
+    },
+    "leakage_controls": [
+      "split is by file (session) and by shape; no trial appears in both sides",
+      "delta_hat calibration uses TRAIN no-contact frames only; a per-batch sensitivity variant is reported separately",
+      "no test-set statistic is used to choose M, windows, thresholds, or the scalar projection"
+    ]
+  },
+  "y_extraction_plan": {
+    "status": "APPROVED_AND_EXECUTED (option A full; option B one shard)",
+    "why_needed": "The label pickles contain NO tactile data: keys are only in_contact / trajectories, and delta_mag_shear / delta_mag_normal are magnitudes of force deltas (verified: delta_mag_normal[0] == delta_forces[0,2] exactly), not tactile features. Therefore y_n must come from the separate image pickles.",
+    "option_A_downscaled": {
+      "source": "dataset_gelsight_00..03.pkl",
+      "CORRECTION": "these are NOT binarized. Each item is the 1232x1640 raw frame rotated/cropped/resized to 240x320 and JPEG-encoded (corr(A, resize(B)) = 0.9167; the decoded range is 54.7-145 with no pixel equal to 0 or 255). The 'binarization saturation' risk stated in stage 0 therefore does not exist; the real difference to option B is resolution+JPEG.",
+      "size": "~199 MB for one batch (flat/batch_1); ~65 MB per shard; 35 shards downloaded = 2.0 GB",
+      "projection": "y_n = fraction of pixels with |gray-bg| > thr (thr=7, TRAIN-only calibration), plus the mask centroid (cx,cy); thr/bg/delta_hat are fixed before any test statistic is computed"
+    },
+    "option_B_original": {
+      "source": "org_dataset_gelsight_*.pkl (original grayscale/RGB frames)",
+      "size": "~1.5 GB per shard -> GB-scale, requires explicit authorization",
+      "projection": "y_n = mean intensity of the contact region, or mean optical-flow magnitude between consecutive frames",
+      "risk": "GelSight Mini is marker-free, so intensity is not linear in force; still a legitimate deterministic scalar, but weaker than marker-based readouts."
+    },
+    "delta_hat": "static noise radius estimated on TRAIN no-contact (in_contact==0) frames: delta_hat = max |y_n - median(y_no_contact)| over train, reported with mean/std/P99 variants.",
+    "unit_note": "u (displacement, mm) is not observable; the dataset gives force (N). Matching on 'initial load u_0' is therefore operationalised as matching the initial normal force F_z(0) within a stated tolerance; conversion force->displacement needs an unknown, shape-dependent contact stiffness and is NOT assumed."
+  },
+  "limitations": [
+    "No timestamps anywhere in the released label pickles: sampling rate is UNDOCUMENTED, so all time-domain quantities must be expressed in frame units, and absolute Prony time constants are not identifiable (only per-frame alpha).",
+    "Slip labels are NOT independent human annotations: they are generated by label_slip(mu, forces) = friction cone (slip iff shear > mu*Fz). Our check reproduces the stored labels on 1360/1360 trials (min agreement 1.0000). Consequently 'fail' is definitionally tied to the force readings, and the audit can only claim that the TACTILE readout is blind to a force-defined event, not that an independent slip sensor agreed.",
+    "mu is a per-trial constant, not a continuous measurement: the pooled distribution is dominated by 0.2 and 0.3 with a few 0.24/0.27/0.29, so the label threshold moves in discrete jumps.",
+    "Tactile frames are in separate pickles that were NOT downloaded in this stage (per instruction); alignment len(frames)==len(in_contact) is therefore still UNVERIFIED.",
+    "Two alignment conventions coexist: offset = len(indexes) - len(forces) is 0 for sphere batches (with delta_* populated) and 5 for flat/sharp batches (delta_* all zero). Any frame join must use offset==5 -> forces[i] <-> indexes[5+i], offset==0 -> forces[i] <-> indexes[i].",
+    "Only 3 indenter shapes exist, so an object-level split has just 3 folds; statistical power for shape-generalisation claims is limited.",
+    "License is CC-BY-NC-4.0: research use only, no commercial use; redistribution of the raw files must carry the same license and the upstream commit id."
+  ],
+  "audit_status": {
+    "audit1_passive_blind_pairs": "RUN (runs/06/audit1_summary.json, passive_blind_pairs.csv)",
+    "audit2_prony_mismatch": "RUN (runs/06/audit2_summary.json, prony_mismatch_test.csv)",
+    "audit3_active_probe_prediction": "RUN as DESIGN PREDICTION only (audit3_design_prediction.json); no active probing exists in this dataset",
+    "audit_b_readout_control": "RUN on ONE raw shard (readout_b_control.json), 13/13 still blind",
+    "next_gate": "none - awaiting instruction for manuscript writing"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "frozen_areas_untouched": [
+    "runs/01_*",
+    "runs/02_*",
+    "runs/03_*",
+    "runs/04_*",
+    "runs/05_*",
+    "docs/T_S2_RESULTS.md",
+    "docs/A_S3B_PHASE_MAP.md",
+    "docs/A_S4A_PARAM_ROBUST.md",
+    "docs/A_S4B_NONPRONY_AUDIT.md",
+    "HANDOFF.md §2.4-2.5"
+  ]
+}

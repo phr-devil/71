@@ -1,0 +1,11 @@
+PASS  basic-le
+PASS  vertex
+PASS  free-var
+PASS  upper-bound-only
+PASS  half-line
+PASS  infeasible
+PASS  exact-fraction
+PASS  unbounded
+PASS  mixed-signed-rows
+PASS  interleaved
+cross-check vs HiGHS: {'trials': 1000, 'obj_mismatch': 0, 'primal_infeasible': 0, 'status_mismatch': 0, 'worst_rel_err': 4.085620730620576e-14}

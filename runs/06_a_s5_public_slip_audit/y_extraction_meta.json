@@ -1,0 +1,142 @@
+{
+  "stage": "extract",
+  "thr_gray_levels": 7.0,
+  "thr_rule": "ceil(P90 over TRAIN batches of per-frame P99.9 |frame-bg|), train shapes only",
+  "thr_evidence": [
+    {
+      "shape": "sharp",
+      "batch": "batch_1",
+      "n_nc_frames": 4418,
+      "per_frame_absdiff_p999_max": 5.6667
+    },
+    {
+      "shape": "sharp",
+      "batch": "batch_2",
+      "n_nc_frames": 4556,
+      "per_frame_absdiff_p999_max": 4.2002
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_1",
+      "n_nc_frames": 4035,
+      "per_frame_absdiff_p999_max": 7.3333
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_2",
+      "n_nc_frames": 4043,
+      "per_frame_absdiff_p999_max": 4.6667
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_3",
+      "n_nc_frames": 4401,
+      "per_frame_absdiff_p999_max": 5.6667
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_4",
+      "n_nc_frames": 4183,
+      "per_frame_absdiff_p999_max": 5.8668
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_5",
+      "n_nc_frames": 4129,
+      "per_frame_absdiff_p999_max": 4.3333
+    }
+  ],
+  "bg_rule": "median of first <=40 no-contact frames of the SAME batch (label-free)",
+  "projection": {
+    "y_area": "fraction of pixels with |gray-bg| > thr",
+    "y_centroid": "centroid of that mask, normalized to [0,1]",
+    "note": "y_area is the primary scalar; centroid is the shear-sensitive variant"
+  },
+  "delta_hat": {
+    "rule": "delta_hat = quantile(|y_nc_train - median(y_nc_train)|), train shapes only",
+    "n_nc_frames_train": 29765,
+    "y_nc_median": 0.0,
+    "y_nc_p90": 9.114583333333334e-05,
+    "y_nc_p99": 0.0007942708333333334,
+    "y_nc_max": 0.0018359375,
+    "p90": 9.114583333333334e-05,
+    "p99": 0.0007942708333333334,
+    "max": 0.0018359375
+  },
+  "batches": [
+    {
+      "shape": "flat",
+      "batch": "batch_1",
+      "n_frames": 15259,
+      "n_trials": 151,
+      "thr": 7.0,
+      "offset": 5
+    },
+    {
+      "shape": "flat",
+      "batch": "batch_2",
+      "n_frames": 14550,
+      "n_trials": 147,
+      "thr": 7.0,
+      "offset": 5
+    },
+    {
+      "shape": "sharp",
+      "batch": "batch_1",
+      "n_frames": 18380,
+      "n_trials": 153,
+      "thr": 7.0,
+      "offset": 5
+    },
+    {
+      "shape": "sharp",
+      "batch": "batch_2",
+      "n_frames": 16976,
+      "n_trials": 151,
+      "thr": 7.0,
+      "offset": 5
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_1",
+      "n_frames": 17288,
+      "n_trials": 148,
+      "thr": 7.0,
+      "offset": 0
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_2",
+      "n_frames": 18619,
+      "n_trials": 154,
+      "thr": 7.0,
+      "offset": 0
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_3",
+      "n_frames": 17865,
+      "n_trials": 152,
+      "thr": 7.0,
+      "offset": 0
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_4",
+      "n_frames": 18800,
+      "n_trials": 152,
+      "thr": 7.0,
+      "offset": 0
+    },
+    {
+      "shape": "sphere",
+      "batch": "batch_5",
+      "n_frames": 18999,
+      "n_trials": 152,
+      "thr": 7.0,
+      "offset": 0
+    }
+  ],
+  "n_traces": 1360,
+  "n_frames_decoded": 156736
+}

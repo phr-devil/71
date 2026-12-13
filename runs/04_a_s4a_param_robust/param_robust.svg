@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="472" viewBox="0 0 760 472" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="760" height="472" fill="#ffffff"/>
+<text x="28" y="34" font-size="15" font-weight="600" fill="#1b2430">A-S4A：Tier 0 闭式判据 vs 共享参数 McCormick B&amp;B</text>
+<text x="28" y="52" font-size="11.5" fill="#6b7684">行 = 探测幅值 p3，列 = 相对标定残差 eps；上格 Tier 0，下格 B&amp;B，括号为节点数</text>
+<text x="118" y="66" font-size="11" fill="#5b6673">eps →</text>
+<text x="160.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">0.1%</text>
+<text x="244.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">0.5%</text>
+<text x="328.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">1.0%</text>
+<text x="412.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">2.0%</text>
+<text x="496.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">5.0%</text>
+<text x="580.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">10.0%</text>
+<text x="664.0" y="66" font-size="11" fill="#5b6673" text-anchor="middle">20.0%</text>
+<text x="106" y="113.0" font-size="11.5" fill="#33404d" text-anchor="end">p3 = 1/5</text>
+<rect x="118" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="124" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="118" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="124" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="190" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="202" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="208" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="202" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="208" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="274" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="286" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="292" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="286" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="292" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="358" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="370" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="376" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="370" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="376" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="442" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="454" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="460" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="454" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="460" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="526" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="538" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="544" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="538" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="544" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="610" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="622" y="78" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="628" y="96" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="622" y="107.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="628" y="123.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="694" y="123.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<text x="106" y="191.0" font-size="11.5" fill="#33404d" text-anchor="end">p3 = 1/3</text>
+<rect x="118" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="124" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="118" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="124" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="190" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="202" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="208" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="202" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="208" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="274" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="286" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="292" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="286" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="292" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="358" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="370" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="376" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="370" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="376" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="442" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="454" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="460" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="454" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="460" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="526" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="538" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="544" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="538" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="544" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="610" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="622" y="156" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="628" y="174" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="622" y="185.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="628" y="201.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="694" y="201.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<text x="106" y="269.0" font-size="11.5" fill="#33404d" text-anchor="end">p3 = 1/2</text>
+<rect x="118" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="124" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="118" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="124" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="190" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="202" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="208" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="202" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="208" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="274" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="286" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="292" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="286" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="292" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="358" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="370" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="376" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="370" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="376" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="442" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="454" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="460" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="454" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="460" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="526" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="538" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="544" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="538" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="544" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="610" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="622" y="234" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="628" y="252" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="622" y="263.0" width="78" height="27.0" fill="#eaf7ee" stroke="#1e7f43" stroke-width="1"/>
+<text x="628" y="279.0" font-size="10" fill="#1e7f43">SEPARATED</text>
+<text x="694" y="279.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<text x="106" y="347.0" font-size="11.5" fill="#33404d" text-anchor="end">p3 = 1/10</text>
+<rect x="118" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="124" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="118" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="124" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="190" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="202" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="208" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="202" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="208" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="274" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="286" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="292" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="286" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="292" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="358" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="370" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="376" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="370" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="376" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="442" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="454" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="460" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="454" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="460" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="526" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="538" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="544" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="538" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="544" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="610" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<rect x="622" y="312" width="78" height="27.0" fill="#fdeeee" stroke="#c0392b" stroke-width="1"/>
+<text x="628" y="330" font-size="10" fill="#c0392b">T0 no</text>
+<rect x="622" y="341.0" width="78" height="27.0" fill="#fff2e6" stroke="#b5651d" stroke-width="1"/>
+<text x="628" y="357.0" font-size="10" fill="#b5651d">COLLISION</text>
+<text x="694" y="357.0" font-size="9" fill="#6b7684" text-anchor="end">1n</text>
+<text x="28" y="416" font-size="11" fill="#33404d">Tier 0（定理 5）：需 D0 &gt; 2δ + 2Ē_param，本参数族内全部不成立（Ē 主导，见文档）</text>
+<text x="28" y="434" font-size="11" fill="#33404d">B&amp;B：根节点精确界即命中 41/288·κp3（松弛零间隙），节点数恒为 1；p3=1/10（&lt; p*）触发真实碰撞用于对照</text>
+</svg>

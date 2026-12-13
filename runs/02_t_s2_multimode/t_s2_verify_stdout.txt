@@ -1,0 +1,46 @@
+
+=== 状态表（轨迹 B）: s_{k,n} ===
+   n           s_1,n           s_2,n           u_B,n           y_B,n
+  -2               0               0               7               7
+  -1               8               8              15              31
+   0              -1               1              10              10
+   1           -7/12             2/3          119/12              10
+   2            -1/3           11/24            79/8              10
+   3         -53/288          47/144        2839/288              10
+
+=== 状态表（轨迹 A，u≡10）: 恒为 0，y_A,n ≡ 10 ===
+  -2               0               0              10              10
+  -1               0               0              10              10
+   0               0               0              10              10
+   1               0               0              10              10
+   2               0               0              10              10
+   3               0               0              10              10
+====================================================================================================
+ID   STATUS  ASSERTION                                           ACTUAL                      EXPECTED
+====================================================================================================
+P1a  PASS    u_A,0 == 10 (shared initial value)                  10                          10
+P1b  PASS    u_B,0 == 10 (shared initial value)                  10                          10
+P1c  PASS    u_A,0 == u_B,0 (two worlds truly share the initial state)10                          True
+P2a  PASS    all u in [0,20] for both trajectories               A:[10,10] B:[7,15]          True
+P2b  PASS    max |u_A,n+1 - u_A,n| (must be <= 8)                0                           0
+P2c  PASS    max |u_B,n+1 - u_B,n| <= 8                          8                           True
+P2d  PASS    max |u_B,n+1 - u_B,n| == 8 (active bound L*dt, an LP vertex)8                           8
+P2e  PASS    argmax sits on the history step u_{-2} -> u_{-1}    8                           8
+P3a  PASS    c_B,1 == s_{1,0} == -1                              -1                          -1
+P3b  PASS    c_B,2 == s_{2,0} == +1                              1                           1
+P3c  PASS    c_B == (-1, 1) as an ordered pair                   (Fraction(-1, 1), Fraction(1, 1))(Fraction(-1, 1), Fraction(1, 1))
+P4a  PASS    y_A,n == 10 for all n in {0,1,2,3}                  (Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))
+P4b  PASS    y_B,n == 10 for all n in {0,1,2,3}                  (Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))
+P4c  PASS    max_{n in {0..3}} |y_A,n - y_B,n| == Fraction(0)    0                           0
+P4d  PASS    no null-space leak: u_B,3 is inside the observation window (feedthrough makes it visible)delta y_3=0, delta u_3=-41/288True
+P5a  PASS    q_unload(u_A) == 0                                  0                           0
+P5b  PASS    q_unload(u_B) == 41/288                             41/288                      41/288
+P5c  PASS    R == |q_B - q_A|/2 == 41/576 (Le Cam two-point lower bound)41/576                      41/576
+P5d  PASS    R / F_max == 41/11520 (normalised risk)             41/11520                    41/11520
+P6a  PASS    y_B,-1 == 31 (pre-window divergence, evidence that the collision is a shared-history construction)31                          31
+P6b  PASS    y_B,-2 == 7                                         7                           7
+====================================================================================================
+
+结论: 21/21 项精确通过（ALL PASS）
+关键量: c_B=(-1,1)  max|dy|=0  R=41/576  R/Fmax=41/11520
+JSON -> runs\02_t_s2_multimode\t_s2_verify.json

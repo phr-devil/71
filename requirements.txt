@@ -1,0 +1,19 @@
+# P71 — full-pipeline dependencies (measured 2026-12-13)
+#
+# Scope: ONLY needed for the floating-point parts of the pipeline
+#   numpy      -> A-S5 y_traces.npz read/write and 240x320 frame arrays
+#   scipy      -> A-S4B refit (optimize.least_squares) + exact_lp --crosscheck (HiGHS)
+#   Pillow     -> A-S5 JPEG decoding
+#   matplotlib -> the four .svg figures
+#
+# Scope: this project contains 131 zero-tolerance rational assertions; running
+# ALL audit scripts requires the third-party packages below (e.g. A-S4B needs
+# NumPy/SciPy, A-S5 needs NumPy/Pillow/Matplotlib). The 131 assertions
+# themselves use only the Python standard library (`fractions.Fraction`) and
+# run without any package below.
+#
+# Measured on: Windows 11 (10.0.26300), CPython 3.13.14
+numpy==2.5.4
+scipy==1.18.1
+Pillow==13.0.0
+matplotlib==3.11.2

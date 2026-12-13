@@ -1,0 +1,10 @@
+model,alpha1,alpha2,E1,E2,E_abs_train,E_abs_test,note
+frozen_card,1/2,3/4,1,1,4.684471434,4.701560503,theory nominal card
+refit_2mode,18339/62500,107823/125000,1299377/1000000,355853/500000,0.599625718,0.556275500,least squares on the independent train set
+true_model,,,,,0,0,M=12 ladder + quadratic contact
+
+envelope,value,value_over_2delta,theorem6_p3_needed
+E_abs_frozen,4.701560503,235.078,66.1917
+E_abs_refit,0.556275500,27.814,7.9555
+E_diff_coll,4.607499823,230.375,
+E_diff_all,4.607499823,230.375,

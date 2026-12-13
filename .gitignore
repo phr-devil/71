@@ -1,0 +1,23 @@
+# --- Raw GelSight dataset (~3.5 GB): re-download via tools/fetch_a_s5_images.py ---
+data/a_s5_raw/
+
+# --- Large binary artifacts (GitHub 100 MB single-file limit) ---
+*.pkl
+*.zip
+*.tar.gz
+
+# --- Python / test caches ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Virtual environments ---
+.venv/
+venv/
+
+# --- WorkBuddy local workspace state (not part of the scientific record) ---
+.workbuddy/
+
+# --- Reproduction scratch outputs (never part of the frozen record) ---
+runs_repro/
+runs/06_a_s5_repro/

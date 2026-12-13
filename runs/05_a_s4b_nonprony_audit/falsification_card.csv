@@ -1,0 +1,5 @@
+test,claim,verdict,key_numbers
+1,model-mismatch envelope + zero false safe,PASS,E_abs=4.7016; E_diff=4.6075; theorem6 needs p_3>=7.96 (cap 0.5)
+2,passive blind spot on non-Prony truth,PASS,10 exact blind pairs incl. the fail edge
+3,additive excitation is a structural No-Go,PASS,readout-additive Delta(Delta y)=0.0 exactly; physical leak=1.54e-05
+4,modulating probe + B_min phase transition,PASS,threshold 2p*=0.280976; B_min^blind=4x B_min^cert

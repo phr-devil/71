@@ -1,0 +1,285 @@
+{
+  "verifier": "verify/t_s2_verify.py",
+  "model_card": {
+    "M": 2,
+    "g": "1",
+    "E_inf": "1",
+    "E": [
+      "1",
+      "1"
+    ],
+    "alpha": [
+      "1/2",
+      "3/4"
+    ],
+    "F_max": "20",
+    "L_dt": "8",
+    "u_0": "10",
+    "delta": "0",
+    "hist_nodes": [
+      -2,
+      -1,
+      0
+    ],
+    "obs_nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "recursion": "s_{k,n+1} = alpha_k*s_{k,n} + g*E_k*(u_{n+1}-u_n)",
+    "observation": "y_n = g*E_inf*u_n + s_{1,n} + s_{2,n}"
+  },
+  "trajectories": {
+    "u_A": [
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "u_B": [
+      "7",
+      "15",
+      "10",
+      "119/12",
+      "79/8",
+      "2839/288"
+    ]
+  },
+  "checks": [
+    {
+      "id": "P1a",
+      "desc": "u_A,0 == 10 (shared initial value)",
+      "actual": "10",
+      "expected": "10",
+      "status": "PASS"
+    },
+    {
+      "id": "P1b",
+      "desc": "u_B,0 == 10 (shared initial value)",
+      "actual": "10",
+      "expected": "10",
+      "status": "PASS"
+    },
+    {
+      "id": "P1c",
+      "desc": "u_A,0 == u_B,0 (two worlds truly share the initial state)",
+      "actual": "10",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "P2a",
+      "desc": "all u in [0,20] for both trajectories",
+      "actual": "A:[10,10] B:[7,15]",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "P2b",
+      "desc": "max |u_A,n+1 - u_A,n| (must be <= 8)",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "P2c",
+      "desc": "max |u_B,n+1 - u_B,n| <= 8",
+      "actual": "8",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "P2d",
+      "desc": "max |u_B,n+1 - u_B,n| == 8 (active bound L*dt, an LP vertex)",
+      "actual": "8",
+      "expected": "8",
+      "status": "PASS"
+    },
+    {
+      "id": "P2e",
+      "desc": "argmax sits on the history step u_{-2} -> u_{-1}",
+      "actual": "8",
+      "expected": "8",
+      "status": "PASS"
+    },
+    {
+      "id": "P3a",
+      "desc": "c_B,1 == s_{1,0} == -1",
+      "actual": "-1",
+      "expected": "-1",
+      "status": "PASS"
+    },
+    {
+      "id": "P3b",
+      "desc": "c_B,2 == s_{2,0} == +1",
+      "actual": "1",
+      "expected": "1",
+      "status": "PASS"
+    },
+    {
+      "id": "P3c",
+      "desc": "c_B == (-1, 1) as an ordered pair",
+      "actual": "(Fraction(-1, 1), Fraction(1, 1))",
+      "expected": "(Fraction(-1, 1), Fraction(1, 1))",
+      "status": "PASS"
+    },
+    {
+      "id": "P4a",
+      "desc": "y_A,n == 10 for all n in {0,1,2,3}",
+      "actual": "(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))",
+      "expected": "(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))",
+      "status": "PASS"
+    },
+    {
+      "id": "P4b",
+      "desc": "y_B,n == 10 for all n in {0,1,2,3}",
+      "actual": "(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))",
+      "expected": "(Fraction(10, 1), Fraction(10, 1), Fraction(10, 1), Fraction(10, 1))",
+      "status": "PASS"
+    },
+    {
+      "id": "P4c",
+      "desc": "max_{n in {0..3}} |y_A,n - y_B,n| == Fraction(0)",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "P4d",
+      "desc": "no null-space leak: u_B,3 is inside the observation window (feedthrough makes it visible)",
+      "actual": "delta y_3=0, delta u_3=-41/288",
+      "expected": "True",
+      "status": "PASS"
+    },
+    {
+      "id": "P5a",
+      "desc": "q_unload(u_A) == 0",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "P5b",
+      "desc": "q_unload(u_B) == 41/288",
+      "actual": "41/288",
+      "expected": "41/288",
+      "status": "PASS"
+    },
+    {
+      "id": "P5c",
+      "desc": "R == |q_B - q_A|/2 == 41/576 (Le Cam two-point lower bound)",
+      "actual": "41/576",
+      "expected": "41/576",
+      "status": "PASS"
+    },
+    {
+      "id": "P5d",
+      "desc": "R / F_max == 41/11520 (normalised risk)",
+      "actual": "41/11520",
+      "expected": "41/11520",
+      "status": "PASS"
+    },
+    {
+      "id": "P6a",
+      "desc": "y_B,-1 == 31 (pre-window divergence, evidence that the collision is a shared-history construction)",
+      "actual": "31",
+      "expected": "31",
+      "status": "PASS"
+    },
+    {
+      "id": "P6b",
+      "desc": "y_B,-2 == 7",
+      "actual": "7",
+      "expected": "7",
+      "status": "PASS"
+    }
+  ],
+  "all_passed": true,
+  "n_checks": 21,
+  "n_failed": 0,
+  "derived": {
+    "s_A": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "s_B": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "-1",
+        "1"
+      ],
+      [
+        "-7/12",
+        "2/3"
+      ],
+      [
+        "-1/3",
+        "11/24"
+      ],
+      [
+        "-53/288",
+        "47/144"
+      ]
+    ],
+    "y_A": [
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "y_B": [
+      "7",
+      "31",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "delta_y": {
+      "-2": "3",
+      "-1": "-21",
+      "0": "0",
+      "1": "0",
+      "2": "0",
+      "3": "0"
+    },
+    "q_A": "0",
+    "q_B": "41/288",
+    "risk": "41/576",
+    "risk_normalised": "41/11520"
+  }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="880" height="540" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" font-weight="600" fill="#15202b">A-S4B 证伪卡：独立非 Prony 连续体对 T-S4 四项预测的裁决</text>
+<text x="30" y="55" font-size="11.5" fill="#5b6673">真值模型 M=12 对数松弛谱 + 二次接触刚度（eta=1/50）；δ=1/100；Δu*=41/288；N_h=8；与名义卡非同源</text>
+<rect x="30" y="80" width="410" height="205" rx="6" fill="#fbfcfd" stroke="#dfe3e8"/>
+<rect x="30" y="80" width="4" height="205" rx="2" fill="#1a7f4b"/>
+<text x="46" y="104" font-size="13" font-weight="600" fill="#15202b">检验 1  失配包络 & 假安全</text>
+<text x="426" y="104" font-size="11.5" font-weight="600" fill="#1a7f4b" text-anchor="end">PASS</text>
+<text x="46" y="132" font-size="11" fill="#5b6673">冻结卡 E_abs</text>
+<text x="426" y="132" font-size="12" font-weight="600" fill="#d1495b" text-anchor="end">4.702</text>
+<text x="46" y="157" font-size="11" fill="#5b6673">重拟合 E_abs</text>
+<text x="426" y="157" font-size="12" font-weight="600" fill="#c98a00" text-anchor="end">0.556</text>
+<text x="46" y="182" font-size="11" fill="#5b6673">碰撞流形 E_diff</text>
+<text x="426" y="182" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">4.607</text>
+<text x="46" y="207" font-size="11" fill="#5b6673">2δ 判带</text>
+<text x="426" y="207" font-size="12" font-weight="600" fill="#7b8794" text-anchor="end">0.020</text>
+<text x="46" y="273" font-size="10.5" fill="#7b8794">定理6需 p₃≥8.0 > 上限 0.5 ⇒ 真空；无模型判据下漏报 0</text>
+<rect x="470" y="80" width="410" height="205" rx="6" fill="#fbfcfd" stroke="#dfe3e8"/>
+<rect x="470" y="80" width="4" height="205" rx="2" fill="#1a7f4b"/>
+<text x="486" y="104" font-size="13" font-weight="600" fill="#15202b">检验 2  被动盲区复现</text>
+<text x="866" y="104" font-size="11.5" font-weight="600" fill="#1a7f4b" text-anchor="end">PASS</text>
+<text x="486" y="132" font-size="11" fill="#5b6673">真值盲对数</text>
+<text x="866" y="132" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">10</text>
+<text x="486" y="157" font-size="11" fill="#5b6673">u₀ 匹配</text>
+<text x="866" y="157" font-size="12" font-weight="600" fill="#7b8794" text-anchor="end">≤1%</text>
+<text x="486" y="182" font-size="11" fill="#5b6673">边界处盲点</text>
+<text x="866" y="182" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">存在</text>
+<text x="486" y="207" font-size="11" fill="#5b6673">Δu₃ 上界 Δu*</text>
+<text x="866" y="207" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">41/288</text>
+<text x="486" y="273" font-size="10.5" fill="#7b8794">同 u₀=10、不同预加载历史、|Δy|≤2δ 的精确见证</text>
+<rect x="30" y="309" width="410" height="205" rx="6" fill="#fbfcfd" stroke="#dfe3e8"/>
+<rect x="30" y="309" width="4" height="205" rx="2" fill="#1a7f4b"/>
+<text x="46" y="333" font-size="13" font-weight="600" fill="#15202b">检验 3  加性激励 No-Go</text>
+<text x="426" y="333" font-size="11.5" font-weight="600" fill="#1a7f4b" text-anchor="end">PASS</text>
+<text x="46" y="361" font-size="11" fill="#5b6673">读出加性 Δ(Δy)</text>
+<text x="426" y="361" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">0</text>
+<text x="46" y="386" font-size="11" fill="#5b6673">位移抖动泄漏</text>
+<text x="426" y="386" font-size="12" font-weight="600" fill="#c98a00" text-anchor="end">1.54e-05</text>
+<text x="46" y="411" font-size="11" fill="#5b6673">最佳增益</text>
+<text x="426" y="411" font-size="12" font-weight="600" fill="#d1495b" text-anchor="end">0.0000</text>
+<text x="46" y="436" font-size="11" fill="#5b6673">判带</text>
+<text x="426" y="436" font-size="12" font-weight="600" fill="#7b8794" text-anchor="end">0.020</text>
+<text x="46" y="502" font-size="10.5" fill="#7b8794">叠加原理使加性通道严格无效，无系统性分离增益</text>
+<rect x="470" y="309" width="410" height="205" rx="6" fill="#fbfcfd" stroke="#dfe3e8"/>
+<rect x="470" y="309" width="4" height="205" rx="2" fill="#1a7f4b"/>
+<text x="486" y="333" font-size="13" font-weight="600" fill="#15202b">检验 4  调制破局 & 相变</text>
+<text x="866" y="333" font-size="11.5" font-weight="600" fill="#1a7f4b" text-anchor="end">PASS</text>
+<text x="486" y="361" font-size="11" fill="#5b6673">p*</text>
+<text x="866" y="361" font-size="12" font-weight="600" fill="#7b8794" text-anchor="end">0.1405</text>
+<text x="486" y="386" font-size="11" fill="#5b6673">精确门槛 2p*</text>
+<text x="866" y="386" font-size="12" font-weight="600" fill="#1f6feb" text-anchor="end">0.2810</text>
+<text x="486" y="411" font-size="11" fill="#5b6673">B_min 倍数</text>
+<text x="866" y="411" font-size="12" font-weight="600" fill="#d1495b" text-anchor="end">4×</text>
+<text x="486" y="436" font-size="11" fill="#5b6673">p*处真值 d</text>
+<text x="866" y="436" font-size="12" font-weight="600" fill="#d1495b" text-anchor="end">0.0000</text>
+<text x="486" y="502" font-size="10.5" fill="#7b8794">盲对保证分离需 p₃>2p*；p* 处存在精确反例</text>
+<text x="30" y="528" font-size="10.5" fill="#7b8794">全部判定经精确有理复核；真值模型未参与任何理论推导，参数先于检验固定</text>
+</svg>

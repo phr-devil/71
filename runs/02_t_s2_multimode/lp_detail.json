@@ -1,0 +1,315 @@
+{
+  "model": {
+    "F_max": "20",
+    "L_dt": "8",
+    "u_0": "10",
+    "alpha": [
+      "1/2",
+      "3/4"
+    ],
+    "g": "1",
+    "E": [
+      "1",
+      "1"
+    ],
+    "E_inf": "1"
+  },
+  "envelope_invariant": {
+    "trials": 400,
+    "violations": 0,
+    "min_slack_lo": {
+      "0": "0",
+      "1": "0"
+    },
+    "max_slack_hi": {
+      "0": "0",
+      "1": "0"
+    }
+  },
+  "sweep": [
+    {
+      "N_h": 2,
+      "OPT_in_q": "41/288",
+      "OPT_in_risk": "41/576",
+      "OPT_out_q": "3649/5472",
+      "OPT_out_risk": "3649/10944",
+      "gap_risk": "1435/5472",
+      "gap_over_alpha2_pow_Nh": "1435/3078",
+      "gap_over_alpha1_pow_Nh": "1435/1368",
+      "opt_u_in": {
+        "u_-2": "7",
+        "u_-1": "15",
+        "u_1": "119/12",
+        "u_2": "79/8",
+        "u_3": "2839/288"
+      },
+      "opt_u_out": {
+        "u_-2": "144/19",
+        "u_-1": "296/19",
+        "u_1": "2191/228",
+        "u_2": "1431/152",
+        "u_3": "51071/5472",
+        "r_1": "-59/19",
+        "r_2": "81/19"
+      },
+      "resim_in_collision_err": "0",
+      "resim_out_collision_err": "0",
+      "resim_out_realisable": true,
+      "resim_out_pre_window_state": [
+        "-236/19",
+        "144/19"
+      ],
+      "resim_in_max_step": "8",
+      "resim_in_box_violation": "-5"
+    },
+    {
+      "N_h": 4,
+      "OPT_in_q": "533/1440",
+      "OPT_in_risk": "533/2880",
+      "OPT_out_q": "7831/17280",
+      "OPT_out_risk": "7831/34560",
+      "gap_risk": "287/6912",
+      "gap_over_alpha2_pow_Nh": "287/2187",
+      "gap_over_alpha1_pow_Nh": "287/432",
+      "opt_u_in": {
+        "u_-4": "0",
+        "u_-3": "64/15",
+        "u_-2": "184/15",
+        "u_-1": "18",
+        "u_1": "587/60",
+        "u_2": "387/40",
+        "u_3": "13867/1440"
+      },
+      "opt_u_out": {
+        "u_-4": "0",
+        "u_-3": "112/45",
+        "u_-2": "472/45",
+        "u_-1": "18",
+        "u_1": "7009/720",
+        "u_2": "4609/480",
+        "u_3": "164969/17280",
+        "r_1": "-5/4",
+        "r_2": "0"
+      },
+      "resim_in_collision_err": "0",
+      "resim_out_collision_err": "0",
+      "resim_out_realisable": true,
+      "resim_out_pre_window_state": [
+        "-20",
+        "0"
+      ],
+      "resim_in_max_step": "8",
+      "resim_in_box_violation": "0"
+    },
+    {
+      "N_h": 8,
+      "OPT_in_q": "533/1440",
+      "OPT_in_risk": "533/2880",
+      "OPT_out_q": "103771/276480",
+      "OPT_out_risk": "103771/552960",
+      "gap_risk": "287/110592",
+      "gap_over_alpha2_pow_Nh": "4592/177147",
+      "gap_over_alpha1_pow_Nh": "287/432",
+      "opt_u_in": {
+        "u_-8": "0",
+        "u_-7": "0",
+        "u_-6": "0",
+        "u_-5": "0",
+        "u_-4": "0",
+        "u_-3": "64/15",
+        "u_-2": "184/15",
+        "u_-1": "18",
+        "u_1": "587/60",
+        "u_2": "387/40",
+        "u_3": "13867/1440"
+      },
+      "opt_u_out": {
+        "u_-8": "0",
+        "u_-7": "0",
+        "u_-6": "0",
+        "u_-5": "0",
+        "u_-4": "0",
+        "u_-3": "187/45",
+        "u_-2": "547/45",
+        "u_-1": "18",
+        "u_1": "112669/11520",
+        "u_2": "74269/7680",
+        "u_3": "2661029/276480",
+        "r_1": "-5/64",
+        "r_2": "0"
+      },
+      "resim_in_collision_err": "0",
+      "resim_out_collision_err": "0",
+      "resim_out_realisable": true,
+      "resim_out_pre_window_state": [
+        "-20",
+        "0"
+      ],
+      "resim_in_max_step": "8",
+      "resim_in_box_violation": "0"
+    },
+    {
+      "N_h": 16,
+      "OPT_in_q": "533/1440",
+      "OPT_in_risk": "533/2880",
+      "OPT_out_q": "26199451/70778880",
+      "OPT_out_risk": "26199451/141557760",
+      "gap_risk": "287/28311552",
+      "gap_over_alpha2_pow_Nh": "1175552/1162261467",
+      "gap_over_alpha1_pow_Nh": "287/432",
+      "opt_u_in": {
+        "u_-16": "0",
+        "u_-15": "0",
+        "u_-14": "0",
+        "u_-13": "0",
+        "u_-12": "0",
+        "u_-11": "0",
+        "u_-10": "0",
+        "u_-9": "0",
+        "u_-8": "0",
+        "u_-7": "0",
+        "u_-6": "0",
+        "u_-5": "0",
+        "u_-4": "0",
+        "u_-3": "64/15",
+        "u_-2": "184/15",
+        "u_-1": "18",
+        "u_1": "587/60",
+        "u_2": "387/40",
+        "u_3": "13867/1440"
+      },
+      "opt_u_out": {
+        "u_-16": "0",
+        "u_-15": "0",
+        "u_-14": "0",
+        "u_-13": "0",
+        "u_-12": "0",
+        "u_-11": "0",
+        "u_-10": "0",
+        "u_-9": "0",
+        "u_-8": "0",
+        "u_-7": "0",
+        "u_-6": "0",
+        "u_-5": "0",
+        "u_-4": "0",
+        "u_-3": "49147/11520",
+        "u_-2": "141307/11520",
+        "u_-1": "18",
+        "u_1": "28852189/2949120",
+        "u_2": "19021789/1966080",
+        "u_3": "681589349/70778880",
+        "r_1": "-5/16384",
+        "r_2": "0"
+      },
+      "resim_in_collision_err": "0",
+      "resim_out_collision_err": "0",
+      "resim_out_realisable": true,
+      "resim_out_pre_window_state": [
+        "-20",
+        "0"
+      ],
+      "resim_in_max_step": "8",
+      "resim_in_box_violation": "0"
+    }
+  ],
+  "checks": [
+    {
+      "id": "A2-1",
+      "desc": "N_h=2: OPT_in <= OPT_out",
+      "evidence": "41/576 <= 3649/10944",
+      "status": "PASS"
+    },
+    {
+      "id": "A4-1",
+      "desc": "N_h=4: OPT_in <= OPT_out",
+      "evidence": "533/2880 <= 7831/34560",
+      "status": "PASS"
+    },
+    {
+      "id": "A8-1",
+      "desc": "N_h=8: OPT_in <= OPT_out",
+      "evidence": "533/2880 <= 103771/552960",
+      "status": "PASS"
+    },
+    {
+      "id": "A16-1",
+      "desc": "N_h=16: OPT_in <= OPT_out",
+      "evidence": "533/2880 <= 26199451/141557760",
+      "status": "PASS"
+    },
+    {
+      "id": "A2-2",
+      "desc": "N_h=2: OPT_in >= 41/576",
+      "evidence": "41/576",
+      "status": "PASS"
+    },
+    {
+      "id": "A4-2",
+      "desc": "N_h=4: OPT_in >= 41/576",
+      "evidence": "533/2880",
+      "status": "PASS"
+    },
+    {
+      "id": "A8-2",
+      "desc": "N_h=8: OPT_in >= 41/576",
+      "evidence": "533/2880",
+      "status": "PASS"
+    },
+    {
+      "id": "A16-2",
+      "desc": "N_h=16: OPT_in >= 41/576",
+      "evidence": "533/2880",
+      "status": "PASS"
+    },
+    {
+      "id": "B1",
+      "desc": "N_h=2: OPT_in == 41/576 exactly (T-S2 witness is LP-optimal)",
+      "evidence": "41/576",
+      "status": "PASS"
+    },
+    {
+      "id": "B2",
+      "desc": "N_h=2: the C_in vertex reproduces u_B componentwise",
+      "evidence": "{'u_-2': '7', 'u_-1': '15', 'u_1': '119/12', 'u_2': '79/8', 'u_3': '2839/288'}",
+      "status": "PASS"
+    },
+    {
+      "id": "B3",
+      "desc": "every C_in vertex re-simulates to an exact collision (max|y-10| == 0)",
+      "evidence": "['0', '0', '0', '0']",
+      "status": "PASS"
+    },
+    {
+      "id": "B4",
+      "desc": "every LP vertex is physically admissible (box + step bound)",
+      "evidence": "['8', '8', '8', '8']",
+      "status": "PASS"
+    },
+    {
+      "id": "B8",
+      "desc": "every C_out vertex is realisable by a bounded pre-history and still collides exactly",
+      "evidence": "[(True, '0'), (True, '0'), (True, '0'), (True, '0')]",
+      "status": "PASS"
+    },
+    {
+      "id": "B5",
+      "desc": "gap strictly decreasing in N_h",
+      "evidence": "1435/5472 > 287/6912 > 287/110592 > 287/28311552",
+      "status": "PASS"
+    },
+    {
+      "id": "B6",
+      "desc": "gap = O(alpha_2^{N_h}): gap/alpha_2^{N_h} is non-increasing",
+      "evidence": "0.4662 > 0.1312 > 0.0259 > 0.0010",
+      "status": "PASS"
+    },
+    {
+      "id": "B7",
+      "desc": "sharp rate: gap/alpha_1^{N_h} is constant for N_h>=4, so the gap decays exactly like alpha_1^{N_h}=2^{-N_h}",
+      "evidence": "287/432 = 287/432 = 287/432",
+      "status": "PASS"
+    }
+  ],
+  "n_failed": 0,
+  "all_passed": true
+}

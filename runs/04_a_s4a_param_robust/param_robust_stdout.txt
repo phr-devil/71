@@ -1,0 +1,142 @@
+======================================================================================================================
+A-S4A 未知材料参数鲁棒认证   M=2   delta=1/100   Delta_u*=41/288   N_h=2   budget=128
+Theta = [alpha_k^0(1±eps)] x [E_k^0(1±eps)],  g=1, E_inf=1, F_max=20, L dt=8, u_0=10
+======================================================================================================================
+A0     PASS  m_fail == m_safe - R_wit and Delta_u* == 2 R_wit == 41/288         [247/576 = 1/2 - 41/576,  Delta_u* = 41/288]
+
+=== 1. 先验状态盒 S_k 的可靠性（bang-bang 极值轨迹 + 全角点） ===
+A1     PASS  max |s| / S_k <= 1 over bang-bang extremes and all sampled theta   [worst ratio = 0.763062]
+
+=== 2. Tier 0 闭式判据（定理 5）===
+    eps        E_param          2d+2E      D0(1/5)  certified
+   0.1%       0.160417       0.340834     0.028472         no
+   0.5%       0.810550       1.641100     0.028472         no
+   1.0%       1.642820       3.305640     0.028472         no
+   2.0%       3.376465       6.772931     0.028472         no
+   5.0%       9.213622      18.447245     0.028472         no
+  10.0%      21.841270      43.702540     0.028472         no
+  20.0%      72.000000     144.020000     0.028472         no
+T1     PASS  Tier 0 certifies nothing anywhere on the scanned grid (0.1% .. 20% [0/7 certified]
+T2     PASS  E_param is strictly increasing in eps (monotone conservatism)      [0.1604 -> 72.0000]
+
+=== 3. 定理 5 的临界标定残差 eps*（精确二分） ===
+  p3=  1/5: eps* in [103095152031379894948876680591785084755601/3894222643901120721397872246915072000000000000 , 17182525338563315824812780098797514125933/649037107316853453566312041152512000000000000]  = [0.002647%, 0.002647%]   vs scanned 0.1% -> x37.8
+  p3=  1/3: eps* in [22268123283868786915667795875143441192053/259614842926741381426524816461004800000000000 , 41752731157253975466877117266018952235099/486777830487640090174734030864384000000000000]  = [0.008577%, 0.008577%]   vs scanned 0.1% -> x11.7
+  p3=  1/2: eps* in [124516017952630501610899981652005723018597/778844528780224144279574449383014400000000000 , 103763348293858751342416651376838102515497/649037107316853453566312041152512000000000000]  = [0.015987%, 0.015987%]   vs scanned 0.1% -> x6.3
+  p3= 1/10: Tier 0 fails even at eps=0
+T3     PASS  the break-even bracket is tight: certifies at lo, fails at hi      [1/5:0.00265%; 1/3:0.00858%; 1/2:0.01599%]
+T5     PASS  the closed-form root 2C/(b+sqrt(b^2-4aC)) agrees with the exact bi [1/5:0.00265%; 1/3:0.00858%; 1/2:0.01599%]
+T4     PASS  a probe below p* leaves no eps for which Theorem 5 could certify ( [p3=1/10: false even at eps=0]
+
+=== 4. 共享参数 McCormick 根节点界 vs 41/288 地板（精确证书） ===
+  p3=  1/5 eps= 0.1%  certified=     41/1440  HiGHS= 0.028472222  floor=     41/1440  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/5 eps= 1.0%  certified=     41/1440  HiGHS= 0.028472222  floor=     41/1440  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/5 eps= 5.0%  certified=     41/1440  HiGHS= 0.028472222  floor=     41/1440  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/3 eps= 0.1%  certified=      41/864  HiGHS= 0.047453704  floor=      41/864  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/3 eps= 1.0%  certified=      41/864  HiGHS= 0.047453704  floor=      41/864  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/3 eps= 5.0%  certified=      41/864  HiGHS= 0.047453704  floor=      41/864  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/2 eps= 0.1%  certified=      41/576  HiGHS= 0.071180556  floor=      41/576  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/2 eps= 1.0%  certified=      41/576  HiGHS= 0.071180556  floor=      41/576  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3=  1/2 eps= 5.0%  certified=      41/576  HiGHS= 0.071180556  floor=      41/576  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3= 1/10 eps= 0.1%  certified=     41/2880  HiGHS= 0.014236111  floor=     41/2880  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3= 1/10 eps= 1.0%  certified=     41/2880  HiGHS= 0.014236111  floor=     41/2880  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+  p3= 1/10 eps= 5.0%  certified=     41/2880  HiGHS= 0.014236111  floor=     41/2880  viol={'eq': Fraction(0, 1), 'ub': Fraction(0, 1), 'bounds': Fraction(0, 1)}
+M1     PASS  McCormick root bound == kappa p3 * 41/288 exactly (relaxation is t [12/12 exact]
+M2     PASS  the certificate witness satisfies every relaxation row and bound e [0 violation everywhere]
+M3     PASS  HiGHS agrees with the certified McCormick optimum                  [worst rel err < 1e-9]
+
+  -- 精确单纯形独立复核（2 个格点，最慢但最直接） --
+  p3=  1/5 eps= 5.0%  simplex=   41/1440  cert=   41/1440  11.60s
+  p3=  1/2 eps= 0.1%  simplex=    41/576  cert=    41/576  11.80s
+M4     PASS  the exact two-phase simplex reproduces the certificate value (two  [41/1440==41/1440, 41/576==41/576]
+
+=== 5. 参数 B&B 扫描 ===
+   p3    eps    Tier0               B&B nodes    root bound  2delta    ratio
+----------------------------------------------------------------------------
+  1/5   0.1%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5   0.5%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5   1.0%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5   2.0%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5   5.0%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5  10.0%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/5  20.0%       no         SEPARATED     1       41/1440    1/50   1.4236
+  1/3   0.1%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3   0.5%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3   1.0%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3   2.0%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3   5.0%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3  10.0%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/3  20.0%       no         SEPARATED     1        41/864    1/50   2.3727
+  1/2   0.1%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2   0.5%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2   1.0%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2   2.0%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2   5.0%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2  10.0%       no         SEPARATED     1        41/576    1/50   3.5590
+  1/2  20.0%       no         SEPARATED     1        41/576    1/50   3.5590
+ 1/10   0.1%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10   0.5%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10   1.0%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10   2.0%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10   5.0%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10  10.0%       no         COLLISION     1       41/2880    1/50   0.7118
+ 1/10  20.0%       no         COLLISION     1       41/2880    1/50   0.7118
+B1     PASS  every scanned cell is SEPARATED (robust certification holds at all [21/21]
+B2     PASS  the root bound equals the parameter-free floor kappa p3 41/288, so [28/28]
+B3     PASS  node count == 1 for every certified cell (root certification)      [max nodes = 1]
+B4     PASS  control p3=1/10 (< p*) triggers a real COLLISION, and its witness  [7 control cells]
+B5     PASS  no COLLISION in the scanned region: parameter uncertainty cannot b [0 collisions]
+
+=== 6. theta 普查：D(theta) 是否只取 {41/288·κp3, +inf} ===
+  eps= 0.1%: 有限 25 / 空集 0 (共 25 个 theta)
+  eps= 5.0%: 有限 25 / 空集 0 (共 25 个 theta)
+  eps=20.0%: 有限 21 / 空集 4 (共 25 个 theta)
+C1     PASS  for every sampled theta, D(theta) is either exactly kappa p3 41/28 [all finite values equal the floor]
+C2     PASS  every finite-D theta witness passes the exact forward audit (colli [75/75]
+
+=== 6b. 退化切片 α1 == α2：两模态塌缩，危险世界无法存在 ===
+  α1⁺(eps) = α2⁻(eps)  <=>  eps = 1/5 = 0.200000
+  α1=  1/2 α2=    1/2: infeasible  D=None
+  α1=  3/5 α2=    3/5: infeasible  D=None
+  α1=  3/4 α2=    3/4: infeasible  D=None
+  α1=  3/5 α2=601/1000: infeasible  D=None
+  α1=  3/5 α2= 61/100: infeasible  D=None
+  α1=  1/2 α2=    3/4: optimal     D=41/1440
+C3     PASS  alpha_1 == alpha_2 collapses the two modes into one aggregate mode [infeasible on every diagonal probe]
+  可行性阈值: α1=  3/5  α2* ∈ (0.633108, 0.633108]
+  可行性阈值: α1=  1/2  α2* ∈ (0.552401, 0.552401]
+C4     PASS  the infeasible set is a neighbourhood of the diagonal with a finit [a1=3/5: a2*≈0.6331; a1=1/2: a2*≈0.5524]
+C6     PASS  at eps = 5% the box stays clear of that neighbourhood (every sampl [see §6 census: 25/25 feasible @5%, 21/25 @20%]
+C5     PASS  the symmetric box first touches the diagonal at eps = 1/5 exactly  [eps_crit = 1/5]
+
+=== 7. 诊断：去掉参数无关的分类约束后，松弛本身的认证能力 ===
+  p3=  1/5: no-classification root bound = 0 (floor 41/1440)
+  p3=  1/3: no-classification root bound = 0 (floor 41/864)
+  p3=  1/2: no-classification root bound = 0 (floor 41/576)
+D1     PASS  without the (parameter-free) classification the McCormick root bou [0 at all three probes]
+
+=== 7b. 分支机制实证：同一 B&B、去掉分类约束、预算 7 节点 ===
+  verdict = UNRESOLVED   nodes = 7
+    node  0 depth 0  branch_a1      bound=0  center_D=41/1440
+    node  1 depth 1  branch_a2      bound=0  center_D=41/1440
+    node  2 depth 2  branch_E1      bound=0  center_D=41/1440
+    node  3 depth 3  branch_E2      bound=0  center_D=41/1440
+    node  4 depth 4  branch_a1      bound=0  center_D=41/1440
+    node  5 depth 5  branch_a2      bound=0  center_D=41/1440
+    node  6 depth 6  budget_stop    bound=0  center_D=None
+D2     PASS  without the classification the same B&B branches on the parameter  [7 nodes, UNRESOLVED]
+
+=== 8. 耗时 ===
+  节点级求解（HiGHS 候选 + 精确证书）：47 次  P50=2.74ms  P99=5.94ms  max=5.94ms
+  精确单纯形（仅审计）：5 次  P50=6.751s  P99=11.797s
+E1     PASS  node-level timing collected over every B&B evaluation              [47 evaluations, P50=2.74ms, P99=5.94ms]
+E2     PASS  the exact simplex is only used in the audit (2 certificate cross-c [5 simplex runs, P50=6.75s]
+
+结论: 26/26 项通过（ALL PASS）
+
+CSV  -> runs\04_a_s4a_param_robust\param_robust_audit.csv
+CSV  -> runs\04_a_s4a_param_robust\bnb_nodes.csv
+CSV  -> runs\04_a_s4a_param_robust\theta_census.csv
+CSV  -> runs\04_a_s4a_param_robust\tier0_breakeven.csv
+JSON -> runs\04_a_s4a_param_robust\param_robust.json
+SVG  -> runs\04_a_s4a_param_robust\param_robust.svg

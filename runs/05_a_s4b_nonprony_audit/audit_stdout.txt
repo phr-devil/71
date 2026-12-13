@@ -1,0 +1,132 @@
+==========================================================================================================================
+A-S4B 独立非 Prony 审计   M_true=12  eta=1/50  N_h=8  delta=1/100  kappa=1  Δu*=41/288
+true alpha_k = 1-1/tau_k, tau_k = 6/5*3/2^(k-1); sum E_k = 2; E_inf = 1
+==========================================================================================================================
+
+=== 0. 真值模型良定性 ===
+A1     PASS  true relaxation factors in (0,1), none equal to a nominal rate         [alpha_1=0.1667 .. alpha_12=0.99037]
+A2     PASS  same instantaneous stiffness budget as the nominal card (fair comparison) [sum E_k=2, E_inf=1, total=3]
+A3     PASS  contact law strictly increasing on [0,20]; stiffening <= +6% at F_max  [phi'(20)=53/50]
+A4     PASS  true kernel strictly decreasing (a broad spectrum, not a single mode)  [h_0..h_4 = 2.0000, 0.9923, 0.6476, 0.4814, 0.3823]
+A5     PASS  the frozen card's kernel does NOT satisfy the true kernel's recurrence (structural, not a rounding difference) [max|h_nom-h_true| (m<=4) = 0.2577]
+
+=== 0b. 在 T-S2 见证上核对结构性失配 ===
+B1     PASS  the T-S2 witness collides exactly under the nominal card               [max|dy| = 0]
+B2     PASS  the SAME witness does not collide under the true model: E_model > 0    [max|dy| = 2.061659]
+B3     PASS  the mismatch is SPECTRAL, not contact nonlinearity: with the nonlinearity switched off the same witness still misses by the same amount, so Theorem 6 stays vacuous even for a purely linear truth [linear-only max|dy| = 2.061659 (vs 2.061659 with contact), needs p_3 >= 29.10 > 0.5]
+
+=== 1. 失配包络：冻结卡 vs 独立重拟合 ===
+  frozen  : alpha=(1/2,3/4) E=(1,1)                E_abs(test) = 4.701561
+  refit   : alpha=(0.2934,0.8626) E=(1.2994,0.7117)   E_abs(test) = 0.556276
+M1     PASS  the frozen card is a gross mis-specification of this material (E_abs >> 2 delta by two orders of magnitude) [E_abs=4.7016 = 235.1 x 2delta]
+M2     PASS  an independently refitted 2-mode model is far closer to the truth on held-out trajectories (re-identification, not the frozen card, is what a 2-mode idealisation can do) [0.5563 < 4.7016 (8.5x closer)]
+M3     PASS  even the refitted 2-mode model cannot reach the noise scale: the irreducible mismatch exceeds the whole decision band [E_abs^refit=0.5563 > 2delta=0.02]
+
+  定理 6 所需幅值: 用冻结卡 E_abs -> p_3 >= 66.192; 用重拟合 -> p_3 >= 7.955
+  物理上限 p_max = 1/2 -> 定理 6 在本参数族上恒不可用（两种包络都超上限 15.9x）
+M4     PASS  with any honestly measured absolute envelope, Theorem 6 requires a probe amplitude far beyond the physical cap 1/2, so it certifies nothing here [p_3 >= 7.96 > 0.5]
+
+=== 2. 检验 1：盲点族、失配包络与假安全率 ===
+  名义碰撞族: 15/15 个 u_3 上存在精确碰撞（t == 0 逐位，非容差）
+N1     PASS  the nominal card admits EXACT collisions (t == 0 exactly, not '< tol') across the admissible unload band [15 exact pairs, all d_nom(p=0) == 0, 0 u_3 refused]
+  真值盲族  : 10 个盲对（其中 10 个 d_true(p=0) == 0 逐位）
+    u_3=9.9900  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9800  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9700  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9600  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9500  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9400  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9300  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9200  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9100  d_true(0)=0.000e+00  [true_blind_exact]
+    u_3=9.9000  d_true(0)=0.000e+00  [true_blind_exact]
+N2     PASS  the independent true model possesses passive blind spots at the matched initial load u_0 = 10 (p = 0, tolerance <= 1%) [10 blind pairs over 10 distinct u_3 values]
+  最坏盲对（Δy_3=+2δ 精确）: d_true(0)=0.020000000 == 2δ, Δu_3=41/288 == 41/288, Δy=['0', '0', '0', '1/50']
+N3     PASS  a worst-case blind pair with Delta y_3 = +2 delta exists EXACTLY (it maximally cancels the terminal probe and is the hardest admissible case) [constructed exactly, dy_3 == 2delta and du_3 == 41/288 as rationals]
+
+  E_abs  (test, frozen)        = 4.701561
+  E_abs  (test, refit)         = 0.556276
+  E_diff (collision manifold)  = 4.607500
+  E_diff (all sampled pairs)   = 4.607500
+  2δ = 0.02；分离预算 κΔu* = 0.142361
+M5     PASS  the differential envelope buys almost NO relief: comparing two states under the SAME model cancels only the common part, and here E_diff on the collision manifold is within 2% of E_abs -- far above the band. The 'collision pairs are almost free' hope is refuted [E_diff=4.6075 vs E_abs=4.7016 (only 2.0% cancelled), both >> 2delta]
+
+=== 2b. 假安全率 vs 认证阈值 ===
+  p_3= 144/1025 T=2delta         T=  0.02000  coverage=11/26  false-safe=11 (1.00)
+  p_3= 144/1025 T=2delta+2E_diff T=  9.23500  coverage= 0/26  false-safe=0 (0.00)
+  p_3= 144/1025 T=2delta+2E_abs  T=  9.42312  coverage= 0/26  false-safe=0 (0.00)
+  p_3= 216/1025 T=2delta         T=  0.02000  coverage=17/26  false-safe=10 (0.59)
+  p_3= 216/1025 T=2delta+2E_diff T=  9.23500  coverage= 0/26  false-safe=0 (0.00)
+  p_3= 216/1025 T=2delta+2E_abs  T=  9.42312  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/5 T=2delta         T=  0.02000  coverage=16/26  false-safe=11 (0.69)
+  p_3=      1/5 T=2delta+2E_diff T=  9.23500  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/5 T=2delta+2E_abs  T=  9.42312  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/3 T=2delta         T=  0.02000  coverage=20/26  false-safe=6 (0.30)
+  p_3=      1/3 T=2delta+2E_diff T=  9.23500  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/3 T=2delta+2E_abs  T=  9.42312  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/2 T=2delta         T=  0.02000  coverage=22/26  false-safe=4 (0.18)
+  p_3=      1/2 T=2delta+2E_diff T=  9.23500  coverage= 0/26  false-safe=0 (0.00)
+  p_3=      1/2 T=2delta+2E_abs  T=  9.42312  coverage= 0/26  false-safe=0 (0.00)
+F1     PASS  at the raw noise threshold 2delta the nominal certificate IS unsound: a constructive blind pair is certified 'separated' [p3=144/1025:11; p3=216/1025:10; p3=1/5:11; p3=1/3:6; p3=1/2:4]
+F2     PASS  with the differential envelope 2delta+2E_diff no false safe remains (rate exactly 0) -- but coverage collapses, so the pass is vacuous [false-safe 0, coverage 0]
+F3     PASS  with the absolute envelope 2delta+2E_abs the certificate is doubly vacuous (nothing certified at all) [coverage 0/26 at every p_3]
+
+=== 2c. 非真空的保证：不依赖模型的盲对判据 ===
+  真值盲对的 Δu_3 取值范围: [0.010000, 0.100000]   上限 = Δu* = 0.142361（摩擦裕度 u_3 >= 2839/288）
+F4     PASS  the per-pair model-free bound d >= kappa p_3 (u_0-u_3) - 2 delta holds for every blind pair with no model knowledge, and its worst value over the admissible band sits at the deepest unload Delta u* = 41/288 [10/10 pairs obey the bound; worst-case bound = kappa p Delta u* - 2 delta]
+  p_3=1/2 时：Δu_3 >= 0.0800 的 3 对全部分离；更浅的 7 对中有 3 对被分离
+F5     PASS  at p_3 = 1/2 separation is guaranteed exactly when the unload reaches 4 delta / (kappa p) = 0.08: every pair that deep separates, while shallower pairs need not (an honest limit of the probe, not a false safe) [6/10 separated; all 3 pairs with du_3 >= 0.0800 separate]
+
+=== 3. 检验 2：盲区的结构定位（被动模式 p = 0） ===
+         u_3   separation   min max|dy| (true)  blind?
+     10.0000       0.0000            1.100e-05  YES
+      9.9900       0.0100            1.246e-05  YES
+      9.9800       0.0200            5.300e-06  YES
+      9.9500       0.0500            1.393e-05  YES
+      9.9000       0.1000            1.261e-05  YES
+      9.8576       0.1424            1.312e-05  YES
+S1     PASS  passive blindness survives at the fail-edge separation Δu_3 = Δu* = 41/288 [blind at u_3 = 2839/288]
+
+=== 4. 检验 3：加性激励 No-Go ===
+  基准盲对 u_3=9.9900: dy = ['0.00e+00', '0.00e+00', '0.00e+00', '0.00e+00']
+  读出加性通道: max|Δ(Δy)| = 0.000e+00  （结构不变量）
+  位移抖动通道: max|Δ(Δy)| = 1.537e-05  (2E_abs=9.403)
+  该族最佳分离度 = 0.000015  vs 2δ = 0.02
+T3a    PASS  readout-additive excitation is EXACTLY a no-op (superposition): the separation is invariant for 36 dither shapes/amplitudes [Δ(Δy) == 0 exactly]
+T3b    PASS  a physical dither leaks at most the model envelope and never reaches the decision band: no systematic separation gain [leak=1.54e-05, best=0.0000 <= 2delta]
+
+=== 5. 检验 4：调制破局与 B_min 相变（精确 2 倍修正） ===
+  p_3=     1/10 ( 0.71 p*)  d/blind= 0.001000 n   d/adv= 0.005764 n   lb=-0.005764
+  p_3=      1/8 ( 0.89 p*)  d/blind= 0.001250 n   d/adv= 0.002205 n   lb=-0.002205
+  p_3= 144/1025 ( 1.00 p*)  d/blind= 0.001405 n   d/adv= 0.000000 n   lb=0.000000
+  p_3= 216/1025 ( 1.50 p*)  d/blind= 0.002107 n   d/adv= 0.010000 n   lb=0.010000
+  p_3=      1/5 ( 1.42 p*)  d/blind= 0.002000 n   d/adv= 0.008472 n   lb=0.008472
+  p_3=      1/4 ( 1.78 p*)  d/blind= 0.002500 n   d/adv= 0.015590 n   lb=0.015590
+  p_3= 288/1025 ( 2.00 p*)  d/blind= 0.002810 n   d/adv= 0.020000 n   lb=0.020000
+  p_3=      1/3 ( 2.37 p*)  d/blind= 0.003333 n   d/adv= 0.027454 Y   lb=0.027454
+  p_3=      2/5 ( 2.85 p*)  d/blind= 0.004000 n   d/adv= 0.036944 Y   lb=0.036944
+  p_3=      1/2 ( 3.56 p*)  d/blind= 0.005000 n   d/adv= 0.051181 Y   lb=0.051181
+
+  反例: p_3 = p* = 0.140488
+    真值 d = 0.000000 <= 2δ = 0.02  -> 仍是盲的（此对在此处读数完全重合）
+    名义 d = 0.416555 >  2δ             -> 名义宣称已分离
+P1     PASS  p_3 = p* does NOT separate the worst admissible blind pair: the accepted threshold is off by exactly a factor 2 [d_true=0.000000 <= 2delta]
+P2     PASS  at that same point the nominal model claims separation, i.e. the self-confirmation mode of failure is realised [d_nom=0.416555 > 2delta]
+P3     PASS  the exact blind-pair budget is 4 x the nominal certificate budget (amplitude threshold 2p*, since |Delta y_3| <= 2delta can cancel) [82944/1050625 == 4 * 20736/1050625]
+P4     PASS  at p_3 = 2p* the worst pair is EXACTLY on the decision band (the correction is sharp, not merely sufficient) [d=1/50 == 2delta]
+P5     PASS  at p_3 = 1/2 the worst pair is well separated in the true model        [d=0.051181 > 2delta]
+
+==========================================================================================================================
+证伪卡判决:
+  test1_false_safe       PASS
+  test2_blind_spot       PASS
+  test3_additive_nogo    PASS
+  test4_probe            PASS
+断言: 29/29 通过
+
+CSV  -> runs\05_a_s4b_nonprony_audit\model_mismatch.csv
+CSV  -> runs\05_a_s4b_nonprony_audit\blind_pairs.csv
+CSV  -> runs\05_a_s4b_nonprony_audit\probe_phase.csv
+CSV  -> runs\05_a_s4b_nonprony_audit\falsification_card.csv
+JSON -> runs\05_a_s4b_nonprony_audit\a_s4b_audit.json
+SVG  -> runs\05_a_s4b_nonprony_audit\falsification_card.svg

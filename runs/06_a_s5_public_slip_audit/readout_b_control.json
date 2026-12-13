@@ -1,0 +1,19 @@
+{
+  "stage": "audit_b",
+  "status": "minimal control on ONE raw shard; not a full re-audit",
+  "correction_to_stage0": "dataset_gelsight_*.pkl is NOT binarized: it is the 1232x1640 raw frame rotated/cropped/resized to 240x320 and JPEG-encoded (corr(A, resize(B))=0.9167; no pixel equals 0 or 255 in A). The earlier 'binarization saturation' risk is void; the actual difference between A and B is RESOLUTION + JPEG.",
+  "raw_shard": {
+    "path": "data\\a_s5_raw\\gelsight_force\\flat\\batch_1\\org_dataset_gelsight_00.pkl",
+    "n_frames_covered": 5000,
+    "raw_shape": [
+      1232,
+      1640
+    ],
+    "delta_hat_B_p99": 0.00023873
+  },
+  "delta_hat_A_max": 0.00183594,
+  "n_pairs_checked": 13,
+  "n_still_blind_under_B": 13,
+  "n_lost_under_B": 0,
+  "note": "delta_hat_B is calibrated on the no-contact frames of the SAME flat/batch_1 shard (label-free). This is a readout-robustness check, not a certification claim."
+}
